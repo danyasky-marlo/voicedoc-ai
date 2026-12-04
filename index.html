@@ -280,6 +280,9 @@
     html[data-theme="light"] body { background: #070707; }
     html[data-theme="light"] { background: #f8f8f8; }   /* compositor fallback colour while scrolling (the body paints over it) */
     html[data-theme="light"] .avatar img { filter: invert(1); }
+    html[data-theme="light"] .qr-box { filter: invert(1); }   /* undo the page inversion: a QR code must stay black on white to scan */
+    .qr-box { width: min(260px, 100%); margin-left: auto; margin-right: auto; border-radius: 14px; overflow: hidden; background: #fff; }
+    #qr-dl { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     html.theme-anim { transition: filter .45s ease; }
     @media print { html[data-theme="light"] { filter: none; } }
 
@@ -948,10 +951,10 @@
             <p class="mt-1 text-sm text-neutral-400" data-i18n="plus.desc">For daily, unlimited voice work.</p>
             <div class="mt-8">
               <div class="flex items-baseline gap-3">
-                <span class="text-5xl font-semibold tracking-tight">$6.74</span>
-                <span class="mono text-lg text-neutral-600 line-through">$8.99</span>
+                <span class="text-5xl font-semibold tracking-tight">$7.49</span>
+                <span class="mono text-lg text-neutral-600 line-through">$9.99</span>
               </div>
-              <p class="mono mt-3 text-xs text-neutral-400" data-i18n="plus.first">first month · then $8.99 / month</p>
+              <p class="mono mt-3 text-xs text-neutral-400" data-i18n="plus.first">first month · then $9.99 / month</p>
             </div>
             <ul class="mt-6 flex-1 space-y-3.5 border-t border-white/15 pt-7 text-sm text-neutral-200">
               <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plus.f1">Unlimited voice transcription &amp; document filling</span></li>
@@ -1043,6 +1046,7 @@
           <a href="#download" class="flink" data-i18n="nav.download">Download</a>
           <button type="button" class="flink" data-open-modal="privacy" data-i18n="foot.privacy">Privacy</button>
           <button type="button" class="flink" data-open-modal="contact" data-i18n="foot.contact">Contact</button>
+          <button type="button" class="flink" data-open-modal="qr" data-i18n="foot.qr">QR code</button>
         </nav>
       </div>
 
@@ -1346,6 +1350,21 @@
       </section>
 
       <!-- Privacy -->
+      <!-- QR code: static, generated offline (no external service), always points to the site -->
+      <section id="modal-qr" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="qr-title" tabindex="-1">
+        <i class="cm" aria-hidden="true"></i>
+        <button type="button" class="modal-x" data-close-modal aria-label="Close" data-i18n-aria="modal.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2 id="qr-title" class="pr-8 text-2xl font-semibold tracking-tight" data-i18n="qr.title">Open on your phone</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-400" data-i18n="qr.sub">Scan the code with your phone camera to open the Veloce Voice website.</p>
+        <div class="qr-box mx-auto mt-6" role="img" aria-label="QR code linking to the Veloce Voice website" data-i18n-aria="qr.alt"><svg style="display:block;width:100%;height:auto" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges"><rect width="49" height="49" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h1v1h-1zM15 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h4v1h-4zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM19 5h4v1h-4zM24 5h2v1h-2zM27 5h6v1h-6zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h4v1h-4zM19 6h1v1h-1zM21 6h9v1h-9zM31 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h2v1h-2zM34 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h2v1h-2zM19 8h2v1h-2zM24 8h1v1h-1zM26 8h3v1h-3zM32 8h1v1h-1zM35 8h2v1h-2zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h6v1h-6zM19 9h5v1h-5zM25 9h2v1h-2zM28 9h2v1h-2zM31 9h2v1h-2zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h4v1h-4zM19 11h1v1h-1zM21 11h4v1h-4zM31 11h2v1h-2zM34 11h3v1h-3zM6 12h3v1h-3zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h2v1h-2zM17 12h3v1h-3zM21 12h1v1h-1zM25 12h4v1h-4zM30 12h4v1h-4zM35 12h1v1h-1zM37 12h3v1h-3zM42 12h3v1h-3zM7 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h2v1h-2zM21 13h7v1h-7zM32 13h1v1h-1zM34 13h7v1h-7zM42 13h2v1h-2zM4 14h2v1h-2zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM19 14h2v1h-2zM22 14h3v1h-3zM27 14h2v1h-2zM31 14h3v1h-3zM36 14h2v1h-2zM43 14h1v1h-1zM6 15h4v1h-4zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h5v1h-5zM25 15h3v1h-3zM29 15h3v1h-3zM35 15h2v1h-2zM39 15h3v1h-3zM44 15h1v1h-1zM5 16h1v1h-1zM7 16h4v1h-4zM15 16h1v1h-1zM17 16h1v1h-1zM23 16h5v1h-5zM30 16h4v1h-4zM35 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM41 16h2v1h-2zM44 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM23 17h1v1h-1zM25 17h2v1h-2zM28 17h1v1h-1zM30 17h2v1h-2zM34 17h1v1h-1zM36 17h1v1h-1zM39 17h2v1h-2zM42 17h3v1h-3zM6 18h1v1h-1zM10 18h1v1h-1zM12 18h2v1h-2zM17 18h1v1h-1zM19 18h3v1h-3zM24 18h2v1h-2zM27 18h1v1h-1zM31 18h2v1h-2zM35 18h1v1h-1zM37 18h1v1h-1zM39 18h3v1h-3zM6 19h2v1h-2zM12 19h1v1h-1zM16 19h1v1h-1zM19 19h4v1h-4zM26 19h1v1h-1zM28 19h2v1h-2zM31 19h1v1h-1zM34 19h3v1h-3zM38 19h1v1h-1zM40 19h1v1h-1zM43 19h2v1h-2zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h2v1h-2zM26 20h1v1h-1zM28 20h1v1h-1zM30 20h2v1h-2zM33 20h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM39 20h1v1h-1zM42 20h1v1h-1zM44 20h1v1h-1zM5 21h1v1h-1zM7 21h2v1h-2zM12 21h4v1h-4zM19 21h1v1h-1zM21 21h2v1h-2zM25 21h3v1h-3zM30 21h1v1h-1zM32 21h5v1h-5zM38 21h3v1h-3zM42 21h1v1h-1zM44 21h1v1h-1zM4 22h4v1h-4zM10 22h5v1h-5zM18 22h2v1h-2zM21 22h1v1h-1zM23 22h2v1h-2zM29 22h1v1h-1zM31 22h3v1h-3zM36 22h2v1h-2zM40 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h2v1h-2zM18 23h1v1h-1zM21 23h2v1h-2zM24 23h1v1h-1zM26 23h2v1h-2zM30 23h6v1h-6zM37 23h2v1h-2zM40 23h2v1h-2zM44 23h1v1h-1zM4 24h1v1h-1zM10 24h1v1h-1zM12 24h2v1h-2zM16 24h2v1h-2zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h3v1h-3zM30 24h1v1h-1zM32 24h1v1h-1zM40 24h1v1h-1zM42 24h3v1h-3zM4 25h1v1h-1zM7 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h2v1h-2zM22 25h2v1h-2zM25 25h2v1h-2zM29 25h1v1h-1zM32 25h1v1h-1zM34 25h2v1h-2zM37 25h3v1h-3zM41 25h4v1h-4zM8 26h1v1h-1zM10 26h3v1h-3zM18 26h2v1h-2zM22 26h4v1h-4zM28 26h1v1h-1zM30 26h2v1h-2zM34 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM42 26h1v1h-1zM4 27h1v1h-1zM8 27h1v1h-1zM14 27h5v1h-5zM21 27h4v1h-4zM26 27h1v1h-1zM30 27h2v1h-2zM35 27h2v1h-2zM38 27h2v1h-2zM41 27h2v1h-2zM5 28h4v1h-4zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM19 28h3v1h-3zM23 28h3v1h-3zM28 28h2v1h-2zM33 28h1v1h-1zM35 28h1v1h-1zM39 28h1v1h-1zM44 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h3v1h-3zM17 29h1v1h-1zM19 29h3v1h-3zM23 29h4v1h-4zM28 29h2v1h-2zM32 29h4v1h-4zM37 29h5v1h-5zM43 29h2v1h-2zM7 30h4v1h-4zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h10v1h-10zM30 30h3v1h-3zM34 30h1v1h-1zM36 30h1v1h-1zM38 30h2v1h-2zM43 30h1v1h-1zM4 31h2v1h-2zM8 31h2v1h-2zM12 31h2v1h-2zM15 31h1v1h-1zM17 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM28 31h4v1h-4zM35 31h5v1h-5zM41 31h1v1h-1zM4 32h3v1h-3zM10 32h1v1h-1zM12 32h4v1h-4zM17 32h2v1h-2zM20 32h3v1h-3zM24 32h2v1h-2zM27 32h1v1h-1zM29 32h1v1h-1zM33 32h1v1h-1zM35 32h2v1h-2zM38 32h1v1h-1zM41 32h4v1h-4zM4 33h3v1h-3zM8 33h2v1h-2zM11 33h1v1h-1zM15 33h3v1h-3zM19 33h2v1h-2zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h6v1h-6zM37 33h1v1h-1zM39 33h6v1h-6zM4 34h1v1h-1zM6 34h1v1h-1zM9 34h2v1h-2zM16 34h2v1h-2zM21 34h2v1h-2zM24 34h3v1h-3zM29 34h1v1h-1zM33 34h1v1h-1zM36 34h6v1h-6zM43 34h1v1h-1zM4 35h1v1h-1zM6 35h4v1h-4zM11 35h2v1h-2zM14 35h2v1h-2zM17 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM23 35h1v1h-1zM26 35h1v1h-1zM29 35h2v1h-2zM32 35h1v1h-1zM37 35h3v1h-3zM41 35h1v1h-1zM43 35h2v1h-2zM4 36h2v1h-2zM10 36h4v1h-4zM15 36h1v1h-1zM18 36h7v1h-7zM28 36h2v1h-2zM33 36h1v1h-1zM36 36h5v1h-5zM42 36h2v1h-2zM12 37h2v1h-2zM15 37h2v1h-2zM18 37h1v1h-1zM20 37h1v1h-1zM28 37h2v1h-2zM34 37h1v1h-1zM36 37h1v1h-1zM40 37h5v1h-5zM4 38h7v1h-7zM14 38h4v1h-4zM20 38h2v1h-2zM24 38h1v1h-1zM27 38h6v1h-6zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h3v1h-3zM4 39h1v1h-1zM10 39h1v1h-1zM16 39h1v1h-1zM24 39h1v1h-1zM30 39h1v1h-1zM35 39h2v1h-2zM40 39h1v1h-1zM44 39h1v1h-1zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h2v1h-2zM16 40h1v1h-1zM19 40h1v1h-1zM27 40h1v1h-1zM30 40h2v1h-2zM34 40h1v1h-1zM36 40h5v1h-5zM42 40h2v1h-2zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h1v1h-1zM14 41h2v1h-2zM18 41h1v1h-1zM21 41h2v1h-2zM24 41h3v1h-3zM30 41h1v1h-1zM32 41h2v1h-2zM35 41h1v1h-1zM37 41h1v1h-1zM39 41h1v1h-1zM43 41h2v1h-2zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM16 42h1v1h-1zM18 42h1v1h-1zM20 42h1v1h-1zM22 42h1v1h-1zM25 42h2v1h-2zM29 42h3v1h-3zM33 42h1v1h-1zM36 42h6v1h-6zM43 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM14 43h3v1h-3zM19 43h1v1h-1zM22 43h1v1h-1zM25 43h2v1h-2zM31 43h2v1h-2zM34 43h1v1h-1zM36 43h1v1h-1zM38 43h1v1h-1zM40 43h1v1h-1zM43 43h1v1h-1zM4 44h7v1h-7zM14 44h2v1h-2zM17 44h2v1h-2zM20 44h2v1h-2zM24 44h2v1h-2zM29 44h5v1h-5zM35 44h1v1h-1zM37 44h1v1h-1zM39 44h3v1h-3z"/></svg></div>
+        <p class="mono mt-4 break-all text-center text-xs text-neutral-500"><a id="qr-link" href="https://danyasky-marlo.github.io/voicedoc-ai/" class="underline underline-offset-4 hover:text-white">danyasky-marlo.github.io/voicedoc-ai</a></p>
+        <div class="mt-6 flex gap-2.5">
+          <a id="qr-dl" class="btn btn-ghost w-full" href="data:image/png;base64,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" download="veloce-voice-qr.png" data-i18n="qr.download">Download PNG</a>
+          <button type="button" id="qr-copy" class="btn btn-ghost w-full" data-i18n="qr.copy">Copy link</button>
+        </div>
+        <p class="mt-4 text-center text-xs leading-relaxed text-neutral-500" data-i18n="qr.note">The code opens the site directly: it works anywhere, needs no app and never expires.</p>
+      </section>
+
       <section id="modal-privacy" class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="priv-title" tabindex="-1">
         <i class="cm" aria-hidden="true"></i>
         <button type="button" class="modal-x" data-close-modal aria-label="Close" data-i18n-aria="modal.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1563,7 +1582,7 @@
         'plus.badge': 'Most Popular',
         'plus.desc': 'For daily, unlimited voice work.',
         'plus.discount': '−25% first month',
-        'plus.first': 'first month · then $8.99 / month',
+        'plus.first': 'first month · then $9.99 / month',
         'plus.f1': 'Unlimited voice transcription & document filling',
         'plus.f2': 'Advanced AI customization & custom templates',
         'plus.f3': 'Priority processing speed',
@@ -1748,6 +1767,14 @@
 
         'foot.privacy': 'Privacy',
         'foot.contact': 'Contact',
+        'foot.qr': 'QR code',
+        'qr.title': 'Open on your phone',
+        'qr.sub': 'Scan the code with your phone camera to open the Veloce Voice website.',
+        'qr.download': 'Download PNG',
+        'qr.copy': 'Copy link',
+        'qr.copied': 'Link copied',
+        'qr.alt': 'QR code linking to the Veloce Voice website',
+        'qr.note': 'The code opens the site directly: it works anywhere, needs no app and never expires.',
         'foot.rights': '© {year} Veloce Voice. All rights reserved.',
         'foot.disclaimer': 'Veloce Voice is an independent pre-release project (v0.1 beta). Features, pricing and availability are subject to change and may differ in the final release.',
 
@@ -1768,6 +1795,7 @@
         'form.invalid': 'Please enter a valid email address.',
         'form.empty': 'Please write a message.',
         'form.error': 'Something went wrong. Please try again.',
+        'co.err.price': 'Prices have been updated. Please reload the page and try again.',
         'priv.updated': 'Last updated: November 2026',
         'priv.title': 'Privacy',
         'priv.lead': 'Veloce Voice respects your privacy. Here’s how your voice and data are handled.',
@@ -1929,7 +1957,7 @@
         'plus.badge': 'Nejoblíbenější',
         'plus.desc': 'Pro každodenní neomezenou práci s hlasem.',
         'plus.discount': '−25 % první měsíc',
-        'plus.first': 'první měsíc · poté $8.99 / měsíc',
+        'plus.first': 'první měsíc · poté $9.99 / měsíc',
         'plus.f1': 'Neomezený přepis hlasu a vyplňování dokumentů',
         'plus.f2': 'Pokročilé přizpůsobení AI a vlastní šablony',
         'plus.f3': 'Prioritní rychlost zpracování',
@@ -2114,6 +2142,14 @@
 
         'foot.privacy': 'Soukromí',
         'foot.contact': 'Kontakt',
+        'foot.qr': 'QR kód',
+        'qr.title': 'Otevřít v telefonu',
+        'qr.sub': 'Naskenujte kód fotoaparátem telefonu a otevřete web Veloce Voice.',
+        'qr.download': 'Stáhnout PNG',
+        'qr.copy': 'Kopírovat odkaz',
+        'qr.copied': 'Odkaz zkopírován',
+        'qr.alt': 'QR kód s odkazem na web Veloce Voice',
+        'qr.note': 'Kód vede přímo na web: funguje kdekoli, nepotřebuje aplikaci a nikdy nevyprší.',
         'foot.rights': '© {year} Veloce Voice. Všechna práva vyhrazena.',
         'foot.disclaimer': 'Veloce Voice je nezávislý projekt před oficiálním vydáním (beta v0.1). Funkce, ceny a dostupnost se mohou změnit a ve finální verzi se mohou lišit.',
 
@@ -2134,6 +2170,7 @@
         'form.invalid': 'Zadejte prosím platnou e-mailovou adresu.',
         'form.empty': 'Napište prosím zprávu.',
         'form.error': 'Něco se nepovedlo. Zkuste to prosím znovu.',
+        'co.err.price': 'Ceny byly aktualizovány. Načtěte stránku znovu a zkuste to prosím znovu.',
         'priv.updated': 'Naposledy aktualizováno: listopad 2026',
         'priv.title': 'Soukromí',
         'priv.lead': 'Veloce Voice respektuje vaše soukromí. Takto zacházíme s vaším hlasem a daty.',
@@ -2295,7 +2332,7 @@
         'plus.badge': 'Самый популярный',
         'plus.desc': 'Для ежедневной работы голосом без ограничений.',
         'plus.discount': '−25% на первый месяц',
-        'plus.first': 'первый месяц · затем $8.99 / месяц',
+        'plus.first': 'первый месяц · затем $9.99 / месяц',
         'plus.f1': 'Неограниченная расшифровка голоса и заполнение документов',
         'plus.f2': 'Расширенная настройка ИИ и собственные шаблоны',
         'plus.f3': 'Приоритетная скорость обработки',
@@ -2480,6 +2517,14 @@
 
         'foot.privacy': 'Конфиденциальность',
         'foot.contact': 'Контакты',
+        'foot.qr': 'QR-код',
+        'qr.title': 'Открыть на телефоне',
+        'qr.sub': 'Наведите камеру телефона на код, чтобы открыть сайт Veloce Voice.',
+        'qr.download': 'Скачать PNG',
+        'qr.copy': 'Скопировать ссылку',
+        'qr.copied': 'Ссылка скопирована',
+        'qr.alt': 'QR-код со ссылкой на сайт Veloce Voice',
+        'qr.note': 'Код ведёт прямо на сайт: работает везде, не требует приложения и не истекает.',
         'foot.rights': '© {year} Veloce Voice. Все права защищены.',
         'foot.disclaimer': 'Veloce Voice — независимый проект на стадии предварительного релиза (бета v0.1). Функции, цены и доступность могут измениться и отличаться в финальной версии.',
 
@@ -2500,6 +2545,7 @@
         'form.invalid': 'Пожалуйста, введите корректный адрес email.',
         'form.empty': 'Пожалуйста, напишите сообщение.',
         'form.error': 'Что-то пошло не так. Попробуйте ещё раз.',
+        'co.err.price': 'Цены обновились. Обновите страницу и попробуйте ещё раз.',
         'priv.updated': 'Обновлено: ноябрь 2026',
         'priv.title': 'Конфиденциальность',
         'priv.lead': 'Veloce Voice уважает вашу конфиденциальность. Вот как мы обращаемся с вашим голосом и данными.',
@@ -3014,7 +3060,7 @@
        CHECKOUT_ENDPOINT: URL that accepts a JSON POST {email, plan, cycle, due}. While empty the form runs
        in demo mode: nothing is sent and no payment is taken; the confirmation screen is shown. */
     const CHECKOUT_ENDPOINT = '';   // optional override; by default: API_BASE + '/api/checkout'
-    const PLAN_PRICE = { plus: 899, pro: 1599 };           // regular monthly price, in cents
+    const PLAN_PRICE = { plus: 999, pro: 1599 };           // regular monthly price, in cents
     const PLAN_LABEL = { plus: 'Plus', pro: 'Pro' };
     const CYCLES = ['monthly', 'six', 'year'];
     const CY_KEY = { monthly: 'm', six: '6', year: 'y' };
@@ -3081,6 +3127,7 @@
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Lang': currentLang },
             body: JSON.stringify({ email, plan: co.plan, cycle: co.cycle, due: q.due / 100 })
           });
+          if (res.status === 409) { showError(err, 'co.err.price'); return; }   // server price differs: the page is out of date
           if (!res.ok) throw new Error('bad status');
         }
         co.done = { plan: co.plan, cycle: co.cycle, email };
@@ -3093,6 +3140,17 @@
         btn.disabled = false;
       }
     });
+    /* ---------- QR code modal: copy link ---------- */
+    (function () {
+      const btn = $('qr-copy'), url = $('qr-link').href; let timer;
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(url); }
+        catch (e) { const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+        btn.textContent = t('qr.copied'); clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = t('qr.copy'); }, 1800);
+      });
+    })();
+
     /* ======================= Accounts: theme, sign-in, profile, support =======================
        Talks to the backend at API_BASE:
          POST /api/register {email,password,nickname}   POST /api/login {email,password}
