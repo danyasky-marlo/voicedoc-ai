@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,28 @@
   <meta name="theme-color" content="#050505" />
   <title>Veloce Voice — Speak. It fills the document.</title>
   <meta name="description" content="Veloce Voice is a desktop app for Windows and macOS that listens to your voice in Czech, English or Russian and fills documents, forms and tables automatically." />
+  <link rel="canonical" href="https://danyasky-marlo.github.io/voicedoc-ai/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Veloce Voice" />
+  <meta property="og:title" content="Veloce Voice — Speak. It fills the document." />
+  <meta property="og:description" content="Veloce Voice is a desktop app for Windows and macOS that listens to your voice in Czech, English or Russian and fills documents, forms and tables automatically." />
+  <meta property="og:url" content="https://danyasky-marlo.github.io/voicedoc-ai/" />
+  <meta property="og:image" content="https://danyasky-marlo.github.io/voicedoc-ai/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Veloce Voice: speak, and the document fills itself" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="cs_CZ" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Veloce Voice — Speak. It fills the document." />
+  <meta name="twitter:description" content="Veloce Voice is a desktop app for Windows and macOS that listens to your voice in Czech, English or Russian and fills documents, forms and tables automatically." />
+  <meta name="twitter:image" content="https://danyasky-marlo.github.io/voicedoc-ai/og-image.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Veloce Voice","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS","inLanguage":["cs","en","ru"],"url":"https://danyasky-marlo.github.io/voicedoc-ai/","image":"https://danyasky-marlo.github.io/voicedoc-ai/og-image.png","description":"Veloce Voice is a desktop app for Windows and macOS that listens to your voice in Czech, English or Russian and fills documents, forms and tables automatically."}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Cpath d='M8 13v6M12 9v14M16 6v20M20 11v10M24 14v4' stroke='%230a0a0a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
     /* Apply the saved colour theme before first paint (no flash). */
@@ -35,7 +57,6 @@
       }, true);
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -483,10 +504,42 @@
       .blob, .spin, .pts { animation: none !important; } .pts { opacity: .18; }
       .amb { transform: none; }
     }
+
+    /* ---- legal documents ---- */
+    .modal-panel.legal { max-width: 44rem; }
+    .legal-back { display: inline-block; margin-bottom: .9rem; }
+    .doc { display: none; font-size: .875rem; line-height: 1.65; color: #a3a3a3; }
+    html[lang="en"] .doc[data-doc="en"], html[lang="cs"] .doc[data-doc="cs"], html[lang="ru"] .doc[data-doc="ru"] { display: block; }
+    .doc h3 { margin: 1.6rem 0 .45rem; font-size: .92rem; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+    .doc h3:first-child { margin-top: .5rem; }
+    .doc p { margin: .5rem 0; }
+    .doc ul { margin: .5rem 0; padding-left: 1.2rem; list-style: disc; }
+    .doc li { margin: .4rem 0; }
+    .doc b { color: #e5e5e5; font-weight: 600; }
+    .doc a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .legal-op { padding: .65rem .85rem; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.03); color: #e5e5e5; }
+    html:not([data-analytics]) [data-if-analytics] { display: none !important; }
+    /* ---- server wake-up indicator ---- */
+    .wake { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: .65rem;
+      max-width: calc(100vw - 2rem); padding: .65rem 1.05rem; border-radius: 999px; font-size: .8rem; line-height: 1.35; color: #e5e5e5;
+      background: rgba(12,12,12,.9); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px -12px #000; animation: wakeIn .25s ease both; }
+    .wake-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: wakePulse 1.2s ease-in-out infinite; }
+    @keyframes wakeIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes wakePulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { .wake, .wake-dot { animation: none !important; } }
   </style>
     <script>
   window.VELOCE_API_BASE = 'https://veloce-voice-api.onrender.com';
+  /* Operator details shown in the Privacy Policy / Terms. Fill in before public release. */
+  window.VELOCE_LEGAL = { operator: '', address: '', id: '', email: 'support@velocevoice.app' };
+  /* Analytics is OFF while provider/id are empty. provider: 'goatcounter' (id = your code, e.g. 'veloce'),
+     'plausible' (id = site domain) or 'umami' (id = website id). Optional: src = custom https script URL. */
+  window.VELOCE_ANALYTICS = { provider: '', id: '', src: '' };
 </script>
+  <!-- Compiled Tailwind CSS (see BUILD-CSS.md). Placed last so the cascade order is the same as with the old CDN script.
+       If tailwind.css is missing (not built/uploaded yet), the Tailwind CDN is loaded as a fallback so the site keeps working. -->
+  <link rel="stylesheet" href="tailwind.css" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -1044,7 +1097,8 @@
           <a href="#faq" class="flink" data-i18n="nav.faq">FAQ</a>
           <a href="#pricing" class="flink" data-i18n="nav.pricing">Pricing</a>
           <a href="#download" class="flink" data-i18n="nav.download">Download</a>
-          <button type="button" class="flink" data-open-modal="privacy" data-i18n="foot.privacy">Privacy</button>
+          <button type="button" class="flink" data-open-modal="policy" data-i18n="foot.privacy">Privacy</button>
+          <button type="button" class="flink" data-open-modal="terms" data-i18n="foot.terms">Terms</button>
           <button type="button" class="flink" data-open-modal="contact" data-i18n="foot.contact">Contact</button>
           <button type="button" class="flink" data-open-modal="qr" data-i18n="foot.qr">QR code</button>
         </nav>
@@ -1064,6 +1118,7 @@
   </footer>
 
   <!-- ============ MODALS ============ -->
+  <div id="wake" class="wake" role="status" aria-live="polite" hidden><span class="wake-dot" aria-hidden="true"></span><span data-i18n="wake.msg">Server is waking up… the first request can take up to a minute.</span></div>
   <div id="toasts" class="toasts" role="region" aria-live="polite" aria-label="Notifications" data-i18n-aria="notif.label"></div>
   <div id="modal-root" class="modal-root">
     <div class="modal-overlay" data-close-modal></div>
@@ -1199,6 +1254,7 @@
             <label id="au-pass-label" for="au-pass" class="mono mb-1.5 block text-xs text-neutral-500" data-i18n="auth.password">Password</label>
             <input id="au-pass" type="password" autocomplete="current-password" class="field" placeholder="" data-i18n-placeholder="auth.password.ph" />
           </div>
+          <p id="au-legal" class="text-xs leading-relaxed text-neutral-500" data-i18n-html="auth.legal" hidden></p>
           <p id="au-error" class="text-xs text-neutral-300" role="alert" hidden></p>
           <p id="au-note" class="text-xs text-neutral-300" role="status" hidden></p>
           <button id="au-submit" type="submit" class="btn w-full disabled:opacity-60"></button>
@@ -1399,8 +1455,137 @@
         </ul>
         <div class="mt-7 border-t border-white/10 pt-5 text-xs leading-relaxed text-neutral-500">
           <p data-i18n="priv.note">This is a short summary for the v0.1 beta; a full policy will be published before public release.</p>
+          <p class="mt-2"><button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="policy" data-i18n="priv.full">Read the full privacy policy</button> · <button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="terms" data-i18n="legal.see.terms">Terms of Use</button></p>
           <p class="mt-2"><span data-i18n="priv.q">Questions about privacy?</span> <button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="contact" data-i18n="priv.link">Contact us</button></p>
         </div>
+      </section>
+
+      <!-- policy -->
+      <section id="modal-policy" class="modal-panel legal" role="dialog" aria-modal="true" aria-labelledby="pol-title" tabindex="-1">
+        <i class="cm" aria-hidden="true"></i>
+        <button type="button" class="modal-x" data-close-modal aria-label="Close" data-i18n-aria="modal.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button type="button" class="faq-link legal-back" data-legal-back hidden data-i18n="legal.back">← Back</button>
+        <p class="mono text-xs text-neutral-600" data-i18n="legal.updated">Last updated: December 2026</p>
+        <h2 id="pol-title" class="mt-2 mb-3 text-2xl font-semibold tracking-tight" data-i18n="legal.policy.title"></h2>
+<div class="doc" lang="en" data-doc="en"><h3>1. Who is responsible</h3><p>This policy explains how personal data is processed when you use the Veloce Voice website, your account and the desktop app (the “Service”). The controller is:</p><p class="legal-op"></p><p>Veloce Voice is a v0.1 beta, so the Service and this policy may change (see section 11).</p><h3>2. What we process and why</h3><ul>
+<li><b>Account.</b> Email, nickname, password (stored only as a salted PBKDF2 hash, never in plain text), optional avatar, theme and recognition-language settings, plan, monthly usage counters, and the session and app tokens that keep you signed in. Purpose: to create and run your account. Legal basis: contract (Art. 6(1)(b) GDPR).</li>
+<li><b>Transcripts.</b> The text produced from your dictation, with its title, duration and language, saved in your history. Legal basis: contract.</li>
+<li><b>Support and contact messages.</b> Name, email, message text and replies. Legal basis: contract, and our legitimate interest in answering you (Art. 6(1)(f)).</li>
+<li><b>Beta waitlist.</b> Email and the platform you chose (Windows or macOS). Legal basis: your request (consent, Art. 6(1)(a)); you can withdraw it at any time.</li>
+<li><b>Preorders.</b> Email, plan, billing period, the calculated amount and status. No payment is taken and no card data is collected at this stage. Legal basis: your request, and legal obligations such as accounting (Art. 6(1)(c)).</li>
+<li><b>Security and technical data.</b> IP address and request metadata in hosting logs, and short-lived in-memory counters that limit abusive requests (for example repeated password attempts). Legal basis: our legitimate interest in security (Art. 6(1)(f)).</li>
+<li><b>Server wake-up request.</b> The server runs on free hosting and sleeps when idle, so when you open the site your browser sends one request to our API to wake it up. It carries no personal data beyond what every web request carries (IP address, browser type).</li>
+</ul>
+<p data-if-analytics><b>Analytics.</b> We measure aggregate usage with <span data-analytics-name></span>, a cookieless tool. It records page views and a few named events (such as “beta signup”) without your email, name or any content, and it is skipped if your browser sends “Do Not Track” or “Global Privacy Control”. Legal basis: our legitimate interest in understanding and improving the Service.</p><h3>3. Your voice and transcripts</h3><p>Audio you dictate is sent over an encrypted connection (HTTPS) for transcription. It is processed in memory and is not written to disk or kept once the transcript is produced. The resulting text is saved to your history until you delete it or delete your account.</p>
+<p>In this beta the speech-recognition engine is still being connected. If we use a third-party recognition provider, we will name it in this policy before any audio is sent to it. Please don’t dictate information you would not want stored in your history.</p><h3>4. Cookies and local storage</h3><p>The site does not set cookies. It uses your browser’s local storage to remember your language, your theme and, if you sign in, your session token. These items are needed for the site to work as you expect, they stay on your device, and you can remove them by signing out or clearing site data.</p><h3>5. Who receives your data</h3><p>We do not sell personal data and do not use it for advertising. We use these service providers (processors) and only share what each needs:</p>
+<ul>
+<li><b>Render</b>: hosts our API and PostgreSQL database.</li>
+<li><b>GitHub Pages (GitHub, Inc.)</b>: hosts the website and sees the IP address of visitors who load it.</li>
+<li><b>Resend</b>: delivers verification and password-reset emails (your email address and the message).</li>
+<li><b>Telegram</b>: internal notifications to our team about new sign-ups, waitlist entries, preorders, contact messages and account deletions (these include the email address and message text).</li>
+<li><b>Google Fonts</b>: the site loads its typefaces from Google, so your IP address is sent to Google when the page loads.</li>
+<li><b>Tailwind CDN</b>: used only as a fallback if the site’s own stylesheet cannot be loaded.</li>
+<li data-if-analytics><b><span data-analytics-name></span></b>: aggregate, cookieless usage statistics.</li>
+</ul>
+<p>We may also disclose data where the law requires it.</p><h3>6. Transfers outside the EU/EEA</h3><p>Some of these providers are based in, or may process data in, the United States or other countries outside the EU/EEA. Where this happens we rely on the safeguards the providers offer, such as the EU–US Data Privacy Framework or standard contractual clauses.</p><h3>7. How long we keep data</h3><ul>
+<li>Account data, transcripts, support tickets and waitlist entry: until you delete your account (Settings → Delete account), which removes them.</li>
+<li>Verification and password-reset codes: stored only as hashes, valid for 15 minutes.</li>
+<li>Sign-in sessions: expire after 30 days.</li>
+<li>Preorder records: kept as long as needed for accounting and legal obligations, also after your account is deleted.</li>
+<li>Hosting logs: according to each provider’s schedule.</li>
+</ul><h3>8. Your rights</h3><p>You have the right to access your data, correct it, have it erased, restrict or object to its processing, receive it in a portable format, and withdraw consent at any time. In your account Settings you can download your data (JSON), edit your profile and delete your account. For anything else, use the Contact form or the email address in section 1.</p>
+<p>You may also lodge a complaint with a supervisory authority. In the Czech Republic this is the Office for Personal Data Protection (Úřad pro ochranu osobních údajů, uoou.gov.cz); you can also contact the authority in your country of residence.</p><h3>9. Security</h3><p>We use HTTPS, store passwords and one-time codes only as hashes, limit code attempts and request rates, and expire sessions. No system is perfectly secure, so please use a strong, unique password.</p><h3>10. Children</h3><p>The Service is not intended for people under 15 (or under the age of digital consent in their country, if higher). If you believe a child has created an account, contact us and we will delete it.</p><h3>11. Changes to this policy</h3><p>We will post updates here with a new date. For material changes we will notify you in the app or by email.</p><h3>12. Contact</h3><p>Questions or requests about your data: use the Contact form on the site or write to the address in section 1.</p></div>
+<div class="doc" lang="cs" data-doc="cs"><h3>1. Kdo je odpovědný</h3><p>Tyto zásady vysvětlují, jak se zpracovávají osobní údaje, když používáte web Veloce Voice, svůj účet a desktopovou aplikaci („Služba“). Správcem je:</p><p class="legal-op"></p><p>Veloce Voice je beta verze v0.1, proto se Služba i tyto zásady mohou měnit (viz oddíl 11).</p><h3>2. Co zpracováváme a proč</h3><ul>
+<li><b>Účet.</b> E-mail, přezdívka, heslo (ukládáme pouze jako hash PBKDF2 se solí, nikdy ne v čitelné podobě), volitelný avatar, nastavení motivu a jazyka rozpoznávání, tarif, měsíční počítadla využití a tokeny relace a aplikace, které vás udržují přihlášené. Účel: vytvoření a provoz účtu. Právní základ: smlouva (čl. 6 odst. 1 písm. b) GDPR).</li>
+<li><b>Přepisy.</b> Text vzniklý z vašeho diktování s názvem, délkou a jazykem, uložený v historii. Právní základ: smlouva.</li>
+<li><b>Zprávy podpoře a kontaktní zprávy.</b> Jméno, e-mail, text zprávy a odpovědi. Právní základ: smlouva a náš oprávněný zájem odpovědět vám (čl. 6 odst. 1 písm. f)).</li>
+<li><b>Čekací listina bety.</b> E-mail a zvolená platforma (Windows nebo macOS). Právní základ: vaše žádost (souhlas, čl. 6 odst. 1 písm. a)); souhlas můžete kdykoli odvolat.</li>
+<li><b>Předobjednávky.</b> E-mail, tarif, fakturační období, vypočtená částka a stav. V této fázi se neprovádí žádná platba ani se neshromažďují údaje o kartě. Právní základ: vaše žádost a právní povinnosti, např. účetní (čl. 6 odst. 1 písm. c)).</li>
+<li><b>Bezpečnostní a technické údaje.</b> IP adresa a metadata požadavků v logách hostingu a krátkodobá počítadla v paměti, která omezují zneužívání (např. opakované zadání špatného hesla). Právní základ: náš oprávněný zájem na bezpečnosti (čl. 6 odst. 1 písm. f)).</li>
+<li><b>Požadavek na probuzení serveru.</b> Server běží na bezplatném hostingu a při nečinnosti usíná, proto vás po otevření webu prohlížeč odešle jeden požadavek na naše API, aby se server probudil. Neobsahuje žádné osobní údaje kromě těch, které nese každý webový požadavek (IP adresa, typ prohlížeče).</li>
+</ul>
+<p data-if-analytics><b>Analytika.</b> Souhrnné využití měříme nástrojem <span data-analytics-name></span> bez cookies. Zaznamenává zobrazení stránek a několik pojmenovaných událostí (např. „registrace do bety“) bez vašeho e-mailu, jména či jakéhokoli obsahu a vynechá se, pokud prohlížeč odesílá „Do Not Track“ nebo „Global Privacy Control“. Právní základ: náš oprávněný zájem rozumět Službě a zlepšovat ji.</p><h3>3. Váš hlas a přepisy</h3><p>Zvuk, který nadiktujete, se k přepisu odesílá šifrovaným spojením (HTTPS). Zpracovává se v paměti a po vytvoření přepisu se neukládá na disk ani nezachovává. Výsledný text se ukládá do vaší historie, dokud jej nesmažete nebo nesmažete účet.</p>
+<p>V této betě se modul pro rozpoznávání řeči teprve připojuje. Pokud použijeme externího poskytovatele rozpoznávání, uvedeme jej v těchto zásadách dříve, než mu bude jakýkoli zvuk odeslán. Nediktujte prosím informace, které nechcete mít uložené v historii.</p><h3>4. Cookies a místní úložiště</h3><p>Web nenastavuje cookies. V místním úložišti prohlížeče si pamatuje váš jazyk, motiv a po přihlášení token relace. Tyto položky jsou potřeba, aby web fungoval, jak očekáváte, zůstávají ve vašem zařízení a odstraníte je odhlášením nebo vymazáním dat webu.</p><h3>5. Kdo vaše údaje dostává</h3><p>Osobní údaje neprodáváme a nepoužíváme je k reklamě. Využíváme tyto poskytovatele (zpracovatele) a sdílíme jen to, co každý potřebuje:</p>
+<ul>
+<li><b>Render</b>: hostuje naše API a databázi PostgreSQL.</li>
+<li><b>GitHub Pages (GitHub, Inc.)</b>: hostuje web a vidí IP adresu návštěvníků, kteří jej načtou.</li>
+<li><b>Resend</b>: doručuje ověřovací e-maily a e-maily k obnovení hesla (vaše e-mailová adresa a zpráva).</li>
+<li><b>Telegram</b>: interní oznámení našemu týmu o nových registracích, položkách čekací listiny, předobjednávkách, kontaktních zprávách a smazání účtů (obsahují e-mail a text zprávy).</li>
+<li><b>Google Fonts</b>: web načítá písma od Googlu, takže se při načtení stránky odesílá vaše IP adresa Googlu.</li>
+<li><b>Tailwind CDN</b>: používá se jen jako záloha, pokud nelze načíst vlastní stylopis webu.</li>
+<li data-if-analytics><b><span data-analytics-name></span></b>: souhrnné statistiky využití bez cookies.</li>
+</ul>
+<p>Údaje můžeme zpřístupnit také tam, kde to vyžaduje zákon.</p><h3>6. Předávání mimo EU/EHP</h3><p>Někteří z těchto poskytovatelů sídlí nebo mohou zpracovávat údaje ve Spojených státech či jiných zemích mimo EU/EHP. V takovém případě se opíráme o záruky, které poskytovatelé nabízejí, například rámec EU–USA pro ochranu údajů (Data Privacy Framework) nebo standardní smluvní doložky.</p><h3>7. Jak dlouho údaje uchováváme</h3><ul>
+<li>Údaje o účtu, přepisy, tikety podpory a záznam na čekací listině: dokud nesmažete účet (Nastavení → Smazat účet), tím se odstraní.</li>
+<li>Ověřovací kódy a kódy pro obnovu hesla: ukládají se pouze jako hashe, platí 15 minut.</li>
+<li>Přihlášené relace: vypršejí po 30 dnech.</li>
+<li>Záznamy o předobjednávkách: uchovávají se po dobu nutnou pro účetnictví a právní povinnosti, i po smazání účtu.</li>
+<li>Logy hostingu: podle lhůt jednotlivých poskytovatelů.</li>
+</ul><h3>8. Vaše práva</h3><p>Máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování, námitku, přenositelnost a právo kdykoli odvolat souhlas. V Nastavení účtu si můžete stáhnout svá data (JSON), upravit profil a smazat účet. V ostatních případech použijte kontaktní formulář nebo adresu uvedenou v oddílu 1.</p>
+<p>Můžete také podat stížnost u dozorového úřadu. V České republice jde o Úřad pro ochranu osobních údajů (uoou.gov.cz); můžete se obrátit i na úřad v zemi svého bydliště.</p><h3>9. Zabezpečení</h3><p>Používáme HTTPS, hesla a jednorázové kódy ukládáme pouze jako hashe, omezujeme počet pokusů o zadání kódu i četnost požadavků a relace vyprší. Žádný systém není dokonale bezpečný, proto používejte silné a jedinečné heslo.</p><h3>10. Děti</h3><p>Služba není určena osobám mladším 15 let (nebo mladším věku digitálního souhlasu v jejich zemi, je-li vyšší). Pokud se domníváte, že si účet vytvořilo dítě, kontaktujte nás a účet smažeme.</p><h3>11. Změny těchto zásad</h3><p>Aktualizace zveřejníme zde s novým datem. O podstatných změnách vás budeme informovat v aplikaci nebo e-mailem.</p><h3>12. Kontakt</h3><p>Dotazy nebo žádosti k vašim údajům: použijte kontaktní formulář na webu nebo napište na adresu v oddílu 1.</p></div>
+<div class="doc" lang="ru" data-doc="ru"><h3>1. Кто отвечает за данные</h3><p>Эта политика объясняет, как обрабатываются персональные данные, когда вы пользуетесь сайтом Veloce Voice, своим аккаунтом и десктопным приложением («Сервис»). Оператор данных:</p><p class="legal-op"></p><p>Veloce Voice — бета-версия v0.1, поэтому Сервис и эта политика могут меняться (см. раздел 11).</p><h3>2. Что мы обрабатываем и зачем</h3><ul>
+<li><b>Аккаунт.</b> Email, никнейм, пароль (хранится только в виде хеша PBKDF2 с солью, никогда в открытом виде), необязательный аватар, настройки темы и языка распознавания, тариф, счётчики использования за месяц, а также токены сессии и приложения, которые поддерживают вход. Цель: создание и работа аккаунта. Правовое основание: договор (ст. 6(1)(b) GDPR).</li>
+<li><b>Расшифровки.</b> Текст, полученный из вашей диктовки, с названием, длительностью и языком, сохранённый в истории. Правовое основание: договор.</li>
+<li><b>Обращения в поддержку и контактные сообщения.</b> Имя, email, текст сообщения и ответы. Правовое основание: договор и наш законный интерес отвечать вам (ст. 6(1)(f)).</li>
+<li><b>Список ожидания беты.</b> Email и выбранная платформа (Windows или macOS). Правовое основание: ваш запрос (согласие, ст. 6(1)(a)); согласие можно отозвать в любой момент.</li>
+<li><b>Предзаказы.</b> Email, тариф, период оплаты, рассчитанная сумма и статус. На этом этапе платежи не списываются и данные карт не собираются. Правовое основание: ваш запрос и юридические обязанности, например бухгалтерский учёт (ст. 6(1)(c)).</li>
+<li><b>Данные безопасности и технические данные.</b> IP-адрес и метаданные запросов в логах хостинга, а также краткоживущие счётчики в памяти, ограничивающие злоупотребления (например, повторные попытки ввода пароля). Правовое основание: наш законный интерес в безопасности (ст. 6(1)(f)).</li>
+<li><b>Запрос на пробуждение сервера.</b> Сервер работает на бесплатном хостинге и засыпает без нагрузки, поэтому при открытии сайта браузер отправляет один запрос к нашему API, чтобы его разбудить. В нём нет персональных данных, кроме тех, что есть в любом веб-запросе (IP-адрес, тип браузера).</li>
+</ul>
+<p data-if-analytics><b>Аналитика.</b> Совокупное использование мы измеряем инструментом <span data-analytics-name></span> без cookies. Он фиксирует просмотры страниц и несколько именованных событий (например, «запись в бету») без вашего email, имени и какого-либо содержимого и отключается, если браузер отправляет «Do Not Track» или «Global Privacy Control». Правовое основание: наш законный интерес понимать и улучшать Сервис.</p><h3>3. Ваш голос и расшифровки</h3><p>Аудио, которое вы диктуете, передаётся на расшифровку по защищённому соединению (HTTPS). Оно обрабатывается в памяти и после получения текста не записывается на диск и не сохраняется. Полученный текст хранится в вашей истории, пока вы его не удалите или не удалите аккаунт.</p>
+<p>В этой бете движок распознавания речи ещё подключается. Если мы будем использовать стороннего провайдера распознавания, мы назовём его в этой политике до того, как ему будет передано какое-либо аудио. Пожалуйста, не диктуйте информацию, которую не хотите хранить в истории.</p><h3>4. Cookies и локальное хранилище</h3><p>Сайт не устанавливает cookies. В локальном хранилище браузера он запоминает язык, тему и, если вы вошли, токен сессии. Эти данные нужны, чтобы сайт работал так, как вы ожидаете; они остаются на вашем устройстве, и вы можете удалить их, выйдя из аккаунта или очистив данные сайта.</p><h3>5. Кто получает ваши данные</h3><p>Мы не продаём персональные данные и не используем их для рекламы. Мы пользуемся следующими поставщиками услуг (обработчиками) и передаём только то, что нужно каждому:</p>
+<ul>
+<li><b>Render</b>: хостинг нашего API и базы данных PostgreSQL.</li>
+<li><b>GitHub Pages (GitHub, Inc.)</b>: хостинг сайта; видит IP-адрес посетителей, которые его загружают.</li>
+<li><b>Resend</b>: отправка писем с подтверждением и сбросом пароля (ваш email и текст письма).</li>
+<li><b>Telegram</b>: внутренние уведомления нашей команде о новых регистрациях, записях в список ожидания, предзаказах, контактных сообщениях и удалении аккаунтов (содержат email и текст сообщения).</li>
+<li><b>Google Fonts</b>: сайт загружает шрифты с серверов Google, поэтому при загрузке страницы ваш IP-адрес передаётся Google.</li>
+<li><b>Tailwind CDN</b>: используется только как запасной вариант, если не загрузилась собственная таблица стилей сайта.</li>
+<li data-if-analytics><b><span data-analytics-name></span></b>: совокупная статистика использования без cookies.</li>
+</ul>
+<p>Мы также можем раскрывать данные, если этого требует закон.</p><h3>6. Передача за пределы ЕС/ЕЭЗ</h3><p>Некоторые из этих поставщиков находятся или могут обрабатывать данные в США и других странах за пределами ЕС/ЕЭЗ. В таких случаях мы опираемся на гарантии, которые предлагают поставщики, например Рамочную программу защиты данных ЕС–США (Data Privacy Framework) или стандартные договорные условия.</p><h3>7. Как долго мы храним данные</h3><ul>
+<li>Данные аккаунта, расшифровки, обращения в поддержку и запись в списке ожидания: пока вы не удалите аккаунт (Настройки → Удалить аккаунт), после чего они удаляются.</li>
+<li>Коды подтверждения и сброса пароля: хранятся только в виде хешей и действуют 15 минут.</li>
+<li>Сессии входа: истекают через 30 дней.</li>
+<li>Записи о предзаказах: хранятся столько, сколько нужно для бухгалтерского учёта и выполнения юридических обязанностей, в том числе после удаления аккаунта.</li>
+<li>Логи хостинга: по срокам каждого поставщика.</li>
+</ul><h3>8. Ваши права</h3><p>Вы вправе получить доступ к своим данным, исправить их, удалить, ограничить обработку или возразить против неё, получить данные в переносимом формате и в любой момент отозвать согласие. В Настройках аккаунта можно скачать свои данные (JSON), изменить профиль и удалить аккаунт. По остальным вопросам воспользуйтесь формой обратной связи или адресом из раздела 1.</p>
+<p>Вы также можете подать жалобу в надзорный орган. В Чехии это Управление по защите персональных данных (Úřad pro ochranu osobních údajů, uoou.gov.cz); можно обратиться и в орган страны вашего проживания.</p><h3>9. Безопасность</h3><p>Мы используем HTTPS, храним пароли и одноразовые коды только в виде хешей, ограничиваем число попыток ввода кода и частоту запросов, а сессии истекают. Ни одна система не защищена идеально, поэтому используйте надёжный уникальный пароль.</p><h3>10. Дети</h3><p>Сервис не предназначен для лиц младше 15 лет (или младше возраста цифрового согласия в их стране, если он выше). Если вы считаете, что аккаунт создал ребёнок, свяжитесь с нами, и мы его удалим.</p><h3>11. Изменения политики</h3><p>Обновления мы публикуем здесь с новой датой. О существенных изменениях сообщим в приложении или по email.</p><h3>12. Контакты</h3><p>Вопросы и запросы по вашим данным: форма обратной связи на сайте или адрес из раздела 1.</p></div>
+        <p class="mt-6 border-t border-white/10 pt-4 text-xs text-neutral-500"><button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="terms" data-i18n="legal.see.terms"></button></p>
+      </section>
+
+      <!-- terms -->
+      <section id="modal-terms" class="modal-panel legal" role="dialog" aria-modal="true" aria-labelledby="trm-title" tabindex="-1">
+        <i class="cm" aria-hidden="true"></i>
+        <button type="button" class="modal-x" data-close-modal aria-label="Close" data-i18n-aria="modal.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button type="button" class="faq-link legal-back" data-legal-back hidden data-i18n="legal.back">← Back</button>
+        <p class="mono text-xs text-neutral-600" data-i18n="legal.updated">Last updated: December 2026</p>
+        <h2 id="trm-title" class="mt-2 mb-3 text-2xl font-semibold tracking-tight" data-i18n="legal.terms.title"></h2>
+<div class="doc" lang="en" data-doc="en"><h3>1. Agreement</h3><p>By creating an account or using Veloce Voice (the “Service”) you accept these Terms. If you do not agree, please do not use the Service. The Service is provided by:</p><p class="legal-op"></p><p>Our handling of personal data is described in the <a href="#" data-open-modal="policy">Privacy Policy</a>.</p><h3>2. Beta status</h3><p>Veloce Voice is a v0.1 beta. Features may change, contain errors or be unavailable, and we may reset or discontinue the beta. Our server runs on free hosting and may take up to a minute to respond after a period of inactivity. Do not rely on the Service as the only copy of important text.</p><h3>3. Your account</h3><p>You must be at least 15 (or the age of digital consent in your country, if higher), give a valid email address, keep your password secret and be responsible for activity under your account. Tell us promptly if you suspect unauthorised use. We may ask you to confirm your email.</p><h3>4. Acceptable use</h3><p>You agree not to:</p>
+<ul>
+<li>use the Service for anything unlawful, or to dictate content that infringes others’ rights;</li>
+<li>record other people without any consent or legal basis the law requires;</li>
+<li>attempt to break, overload or bypass the security or usage limits of the Service, or use it through automated means we have not approved;</li>
+<li>resell or share your account or access.</li>
+</ul><h3>5. Plans, limits and preorders</h3><p>The Free plan includes 60 minutes of transcription per calendar month. Plus and Pro are described as unlimited, subject to fair use; we may limit usage that is abusive or harms other users.</p>
+<p>At this stage a “preorder” only records your interest. It is not a purchase, no payment is taken, and it does not oblige you or us to enter into a paid subscription. We will contact you before any charge. Prices are in US dollars; prices and discounts shown are indicative and may change before billing starts.</p><h3>6. Your content</h3><p>You keep all rights to what you dictate and to your transcripts. You give us a limited licence to process and store them solely to provide the Service to you. You are responsible for your content. We do not use it for advertising.</p><h3>7. Accuracy of transcription</h3><p>Speech recognition is imperfect. Always review the output before relying on it, especially for legal, medical, financial or other important purposes.</p><h3>8. Our rights</h3><p>The Service, the software and the Veloce Voice name and branding belong to the operator or its licensors. We grant you a personal, non-exclusive, revocable licence to use the app and website for their intended purpose.</p><h3>9. Changes and availability</h3><p>We may change, suspend or discontinue any part of the Service. We do not guarantee uninterrupted or error-free operation.</p><h3>10. Ending your use</h3><p>You can stop using the Service at any time and delete your account in Settings; your data is then handled as described in the Privacy Policy. We may suspend or close accounts that breach these Terms.</p><h3>11. Warranty and liability</h3><p>To the extent permitted by law, the beta is provided “as is” without warranties, and we are not liable for indirect or consequential loss, lost profits or lost data. Our total liability is limited to the amount you paid us for the Service in the previous 12 months (currently nothing). Nothing in these Terms excludes liability that cannot be excluded by law, such as for intent, gross negligence or personal injury, or limits the mandatory rights you have as a consumer.</p><h3>12. Governing law</h3><p>These Terms are governed by Czech law. If you are a consumer, you keep the mandatory consumer protections of the country where you live and any right to bring a claim in its courts.</p><h3>13. Changes to these Terms</h3><p>We may update these Terms. We will post the new version here with its date and, for material changes, notify you in the app or by email. If you keep using the Service after the change takes effect, you accept the updated Terms.</p><h3>14. Contact</h3><p>Questions about these Terms: use the Contact form or the address in section 1.</p></div>
+<div class="doc" lang="cs" data-doc="cs"><h3>1. Smlouva</h3><p>Vytvořením účtu nebo používáním Veloce Voice („Služba“) přijímáte tyto Podmínky. Pokud nesouhlasíte, Službu prosím nepoužívejte. Službu poskytuje:</p><p class="legal-op"></p><p>Nakládání s osobními údaji popisují <a href="#" data-open-modal="policy">Zásady ochrany soukromí</a>.</p><h3>2. Stav bety</h3><p>Veloce Voice je beta verze v0.1. Funkce se mohou měnit, obsahovat chyby nebo být nedostupné a betu můžeme resetovat nebo ukončit. Náš server běží na bezplatném hostingu a po delší nečinnosti může odpovědět až za minutu. Nespoléhejte na Službu jako na jedinou kopii důležitého textu.</p><h3>3. Váš účet</h3><p>Musíte být starší 15 let (nebo dosáhnout věku digitálního souhlasu ve své zemi, je-li vyšší), uvést platnou e-mailovou adresu, udržet heslo v tajnosti a odpovídáte za činnost pod svým účtem. Pokud máte podezření na neoprávněné použití, ihned nás informujte. Můžeme vás požádat o potvrzení e-mailu.</p><h3>4. Přijatelné použití</h3><p>Zavazujete se, že nebudete:</p>
+<ul>
+<li>používat Službu k nezákonným účelům ani diktovat obsah, který porušuje práva jiných;</li>
+<li>nahrávat jiné osoby bez souhlasu nebo právního základu, které zákon vyžaduje;</li>
+<li>pokoušet se narušit, přetížit nebo obejít zabezpečení či limity využití Služby, ani ji používat automatizovaně způsobem, který jsme neschválili;</li>
+<li>svůj účet nebo přístup dále prodávat či sdílet.</li>
+</ul><h3>5. Tarify, limity a předobjednávky</h3><p>Tarif Free zahrnuje 60 minut přepisu za kalendářní měsíc. Tarify Plus a Pro jsou popsány jako neomezené v rámci rozumného využití; zneužívající využití nebo využití poškozující ostatní uživatele můžeme omezit.</p>
+<p>„Předobjednávka“ v této fázi pouze zaznamenává váš zájem. Není to nákup, neprobíhá žádná platba a nezavazuje vás ani nás k uzavření placeného předplatného. Před jakoukoli platbou vás budeme kontaktovat. Ceny jsou v amerických dolarech; uváděné ceny a slevy jsou orientační a mohou se před zahájením fakturace změnit.</p><h3>6. Váš obsah</h3><p>Všechna práva k tomu, co nadiktujete, i k vašim přepisům zůstávají vám. Udělujete nám omezenou licenci je zpracovávat a ukládat výhradně za účelem poskytování Služby vám. Za svůj obsah odpovídáte. Nepoužíváme jej k reklamě.</p><h3>7. Přesnost přepisu</h3><p>Rozpoznávání řeči není dokonalé. Výstup si vždy zkontrolujte, než se na něj spolehnete, zejména pro právní, zdravotní, finanční či jiné důležité účely.</p><h3>8. Naše práva</h3><p>Služba, software a název i značka Veloce Voice patří provozovateli nebo jeho poskytovatelům licencí. Udělujeme vám osobní, nevýhradní a odvolatelnou licenci k používání aplikace a webu k jejich určenému účelu.</p><h3>9. Změny a dostupnost</h3><p>Jakoukoli část Služby můžeme změnit, pozastavit nebo ukončit. Nezaručujeme nepřetržitý ani bezchybný provoz.</p><h3>10. Ukončení používání</h3><p>Službu můžete kdykoli přestat používat a smazat účet v Nastavení; s údaji se pak naloží podle Zásad ochrany soukromí. Účty porušující tyto Podmínky můžeme pozastavit nebo zrušit.</p><h3>11. Záruka a odpovědnost</h3><p>V rozsahu povoleném zákonem je beta poskytována „tak, jak je“, bez záruk, a neneseme odpovědnost za nepřímé nebo následné škody, ušlý zisk ani ztrátu dat. Naše celková odpovědnost je omezena částkou, kterou jste nám za Službu zaplatili za posledních 12 měsíců (nyní nic). Nic v těchto Podmínkách nevylučuje odpovědnost, kterou nelze podle zákona vyloučit, například za úmysl, hrubou nedbalost nebo újmu na zdraví, ani neomezuje vaše kogentní práva spotřebitele.</p><h3>12. Rozhodné právo</h3><p>Tyto Podmínky se řídí českým právem. Jste-li spotřebitel, zachováváte si kogentní spotřebitelskou ochranu země, ve které žijete, i právo podat žalobu u jejích soudů.</p><h3>13. Změny těchto Podmínek</h3><p>Tyto Podmínky můžeme aktualizovat. Novou verzi zveřejníme zde s datem a o podstatných změnách vás budeme informovat v aplikaci nebo e-mailem. Pokud Službu po nabytí účinnosti změny dál používáte, aktualizované Podmínky přijímáte.</p><h3>14. Kontakt</h3><p>Dotazy k těmto Podmínkám: použijte kontaktní formulář nebo adresu v oddílu 1.</p></div>
+<div class="doc" lang="ru" data-doc="ru"><h3>1. Соглашение</h3><p>Создавая аккаунт или пользуясь Veloce Voice («Сервис»), вы принимаете эти Условия. Если вы не согласны, пожалуйста, не пользуйтесь Сервисом. Сервис предоставляет:</p><p class="legal-op"></p><p>Обработка персональных данных описана в <a href="#" data-open-modal="policy">Политике конфиденциальности</a>.</p><h3>2. Статус беты</h3><p>Veloce Voice — бета-версия v0.1. Функции могут меняться, содержать ошибки или быть недоступны, а бету мы можем сбросить или закрыть. Наш сервер работает на бесплатном хостинге и после простоя может отвечать до минуты. Не используйте Сервис как единственное хранилище важного текста.</p><h3>3. Ваш аккаунт</h3><p>Вам должно быть не менее 15 лет (или вы должны достичь возраста цифрового согласия в своей стране, если он выше), нужно указать действующий email, хранить пароль в тайне и отвечать за действия под своим аккаунтом. Сообщите нам сразу, если подозреваете несанкционированный доступ. Мы можем попросить подтвердить email.</p><h3>4. Допустимое использование</h3><p>Вы обязуетесь не:</p>
+<ul>
+<li>использовать Сервис в незаконных целях и не диктовать контент, нарушающий права других лиц;</li>
+<li>записывать других людей без согласия или правового основания, которых требует закон;</li>
+<li>пытаться взломать, перегрузить или обойти защиту и лимиты использования Сервиса, а также использовать его автоматизированно способами, которые мы не одобрили;</li>
+<li>перепродавать свой аккаунт или доступ и передавать их другим.</li>
+</ul><h3>5. Тарифы, лимиты и предзаказы</h3><p>Тариф Free включает 60 минут расшифровки в календарный месяц. Тарифы Plus и Pro описаны как безлимитные при добросовестном использовании; мы можем ограничить использование, которое является злоупотреблением или вредит другим пользователям.</p>
+<p>На данном этапе «предзаказ» лишь фиксирует ваш интерес. Это не покупка, платёж не списывается, и он не обязывает ни вас, ни нас заключать платную подписку. Перед любым списанием мы свяжемся с вами. Цены указаны в долларах США; показанные цены и скидки ориентировочные и могут измениться до начала выставления счетов.</p><h3>6. Ваш контент</h3><p>Все права на то, что вы диктуете, и на ваши расшифровки остаются у вас. Вы даёте нам ограниченную лицензию обрабатывать и хранить их исключительно для предоставления вам Сервиса. Вы отвечаете за свой контент. Мы не используем его для рекламы.</p><h3>7. Точность расшифровки</h3><p>Распознавание речи несовершенно. Всегда проверяйте результат, прежде чем на него полагаться, особенно в юридических, медицинских, финансовых и других важных случаях.</p><h3>8. Наши права</h3><p>Сервис, программное обеспечение, а также название и бренд Veloce Voice принадлежат оператору или его лицензиарам. Мы предоставляем вам личную, неисключительную, отзывную лицензию на использование приложения и сайта по назначению.</p><h3>9. Изменения и доступность</h3><p>Мы можем изменять, приостанавливать или прекращать любую часть Сервиса. Мы не гарантируем бесперебойную и безошибочную работу.</p><h3>10. Прекращение использования</h3><p>Вы можете в любое время перестать пользоваться Сервисом и удалить аккаунт в Настройках; данные затем обрабатываются так, как описано в Политике конфиденциальности. Аккаунты, нарушающие эти Условия, мы можем приостановить или закрыть.</p><h3>11. Гарантии и ответственность</h3><p>В пределах, разрешённых законом, бета предоставляется «как есть», без гарантий, и мы не отвечаем за косвенные или сопутствующие убытки, упущенную выгоду и потерю данных. Наша совокупная ответственность ограничена суммой, которую вы заплатили нам за Сервис за предыдущие 12 месяцев (сейчас — ничего). Ничто в этих Условиях не исключает ответственность, которую нельзя исключить по закону, например за умысел, грубую неосторожность или вред здоровью, и не ограничивает ваши императивные права потребителя.</p><h3>12. Применимое право</h3><p>Эти Условия регулируются чешским правом. Если вы потребитель, за вами сохраняется императивная потребительская защита страны вашего проживания и право обращаться в её суды.</p><h3>13. Изменения Условий</h3><p>Мы можем обновлять эти Условия. Новая версия публикуется здесь с датой, а о существенных изменениях мы сообщим в приложении или по email. Если вы продолжаете пользоваться Сервисом после вступления изменений в силу, вы принимаете обновлённые Условия.</p><h3>14. Контакты</h3><p>Вопросы по этим Условиям: форма обратной связи или адрес из раздела 1.</p></div>
+        <p class="mt-6 border-t border-white/10 pt-4 text-xs text-neutral-500"><button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="policy" data-i18n="legal.see.policy"></button></p>
       </section>
 
       <!-- Contact -->
@@ -1768,6 +1953,19 @@
         'foot.privacy': 'Privacy',
         'foot.contact': 'Contact',
         'foot.qr': 'QR code',
+        'foot.terms': 'Terms',
+        'legal.back': '← Back',
+        'legal.updated': 'Last updated: December 2026',
+        'legal.policy.title': 'Privacy Policy',
+        'legal.terms.title': 'Terms of Use',
+        'legal.see.terms': 'Terms of Use',
+        'legal.see.policy': 'Privacy Policy',
+        'legal.op.none': 'Veloce Voice (beta project). The operator’s full name and address will be published here before public release.',
+        'legal.op.id': 'ID:',
+        'legal.op.mail': 'Contact:',
+        'priv.full': 'Read the full privacy policy',
+        'auth.legal': 'By creating an account you agree to the <a href="#" class="underline" data-open-modal="terms">Terms of Use</a> and acknowledge the <a href="#" class="underline" data-open-modal="policy">Privacy Policy</a>.',
+        'wake.msg': 'Server is waking up… the first request can take up to a minute.',
         'qr.title': 'Open on your phone',
         'qr.sub': 'Scan the code with your phone camera to open the Veloce Voice website.',
         'qr.download': 'Download PNG',
@@ -1796,7 +1994,7 @@
         'form.empty': 'Please write a message.',
         'form.error': 'Something went wrong. Please try again.',
         'co.err.price': 'Prices have been updated. Please reload the page and try again.',
-        'priv.updated': 'Last updated: November 2026',
+        'priv.updated': 'Last updated: December 2026',
         'priv.title': 'Privacy',
         'priv.lead': 'Veloce Voice respects your privacy. Here’s how your voice and data are handled.',
         'priv.1.t': 'Encrypted audio streams',
@@ -1811,7 +2009,7 @@
         'priv.5.d': 'In Settings you can download your data as a JSON file (GDPR) or delete your account at any time. Deleting removes your profile, transcript history, support messages and beta sign-up; order records may be kept for accounting.',
         'priv.6.t': 'Service providers',
         'priv.6.d': 'We use a hosting provider and an email-delivery service to run Veloce Voice, and new sign-ups and support messages are forwarded to our team’s notification channel. We share only what these services need to work.',
-        'priv.note': 'This is a short summary for the v0.1 beta; a full policy will be published before public release.',
+        'priv.note': 'This is a short summary of how we handle data in the v0.1 beta. The full Privacy Policy is the complete version.',
         'priv.q': 'Questions about privacy?',
         'priv.link': 'Contact us',
         'contact.title': 'Contact',
@@ -2143,6 +2341,19 @@
         'foot.privacy': 'Soukromí',
         'foot.contact': 'Kontakt',
         'foot.qr': 'QR kód',
+        'foot.terms': 'Podmínky',
+        'legal.back': '← Zpět',
+        'legal.updated': 'Naposledy aktualizováno: prosinec 2026',
+        'legal.policy.title': 'Zásady ochrany soukromí',
+        'legal.terms.title': 'Podmínky použití',
+        'legal.see.terms': 'Podmínky použití',
+        'legal.see.policy': 'Zásady ochrany soukromí',
+        'legal.op.none': 'Veloce Voice (betaprojekt). Celé jméno a adresa provozovatele zde budou zveřejněny před veřejným vydáním.',
+        'legal.op.id': 'IČO:',
+        'legal.op.mail': 'Kontakt:',
+        'priv.full': 'Přečíst úplné zásady ochrany soukromí',
+        'auth.legal': 'Vytvořením účtu souhlasíte s <a href="#" class="underline" data-open-modal="terms">Podmínkami použití</a> a berete na vědomí <a href="#" class="underline" data-open-modal="policy">Zásady ochrany soukromí</a>.',
+        'wake.msg': 'Server se probouzí… první požadavek může trvat až minutu.',
         'qr.title': 'Otevřít v telefonu',
         'qr.sub': 'Naskenujte kód fotoaparátem telefonu a otevřete web Veloce Voice.',
         'qr.download': 'Stáhnout PNG',
@@ -2171,7 +2382,7 @@
         'form.empty': 'Napište prosím zprávu.',
         'form.error': 'Něco se nepovedlo. Zkuste to prosím znovu.',
         'co.err.price': 'Ceny byly aktualizovány. Načtěte stránku znovu a zkuste to prosím znovu.',
-        'priv.updated': 'Naposledy aktualizováno: listopad 2026',
+        'priv.updated': 'Naposledy aktualizováno: prosinec 2026',
         'priv.title': 'Soukromí',
         'priv.lead': 'Veloce Voice respektuje vaše soukromí. Takto zacházíme s vaším hlasem a daty.',
         'priv.1.t': 'Šifrované audio streamy',
@@ -2186,7 +2397,7 @@
         'priv.5.d': 'V Nastavení si můžete kdykoli stáhnout svá data jako soubor JSON (GDPR) nebo smazat účet. Smazáním se odstraní profil, historie přepisů, zprávy podpoře a registrace do bety; záznamy o objednávkách mohou zůstat kvůli účetnictví.',
         'priv.6.t': 'Poskytovatelé služeb',
         'priv.6.d': 'K provozu Veloce Voice využíváme hostingovou službu a službu pro doručování e-mailů a nové registrace i zprávy podpoře se předávají do notifikačního kanálu našeho týmu. Sdílíme jen to, co tyto služby potřebují k fungování.',
-        'priv.note': 'Jde o stručné shrnutí pro betaverzi v0.1; plné znění zásad zveřejníme před veřejným vydáním.',
+        'priv.note': 'Jde o stručné shrnutí nakládání s údaji v betě v0.1. Úplnou verzí jsou Zásady ochrany soukromí.',
         'priv.q': 'Máte dotazy k soukromí?',
         'priv.link': 'Napište nám',
         'contact.title': 'Kontakt',
@@ -2518,6 +2729,19 @@
         'foot.privacy': 'Конфиденциальность',
         'foot.contact': 'Контакты',
         'foot.qr': 'QR-код',
+        'foot.terms': 'Условия',
+        'legal.back': '← Назад',
+        'legal.updated': 'Обновлено: декабрь 2026',
+        'legal.policy.title': 'Политика конфиденциальности',
+        'legal.terms.title': 'Условия использования',
+        'legal.see.terms': 'Условия использования',
+        'legal.see.policy': 'Политика конфиденциальности',
+        'legal.op.none': 'Veloce Voice (бета-проект). Полное имя и адрес оператора будут опубликованы здесь до публичного релиза.',
+        'legal.op.id': 'ID:',
+        'legal.op.mail': 'Контакт:',
+        'priv.full': 'Читать полную политику конфиденциальности',
+        'auth.legal': 'Создавая аккаунт, вы принимаете <a href="#" class="underline" data-open-modal="terms">Условия использования</a> и подтверждаете, что ознакомились с <a href="#" class="underline" data-open-modal="policy">Политикой конфиденциальности</a>.',
+        'wake.msg': 'Сервер просыпается… первый запрос может занять до минуты.',
         'qr.title': 'Открыть на телефоне',
         'qr.sub': 'Наведите камеру телефона на код, чтобы открыть сайт Veloce Voice.',
         'qr.download': 'Скачать PNG',
@@ -2546,7 +2770,7 @@
         'form.empty': 'Пожалуйста, напишите сообщение.',
         'form.error': 'Что-то пошло не так. Попробуйте ещё раз.',
         'co.err.price': 'Цены обновились. Обновите страницу и попробуйте ещё раз.',
-        'priv.updated': 'Обновлено: ноябрь 2026',
+        'priv.updated': 'Обновлено: декабрь 2026',
         'priv.title': 'Конфиденциальность',
         'priv.lead': 'Veloce Voice уважает вашу конфиденциальность. Вот как мы обращаемся с вашим голосом и данными.',
         'priv.1.t': 'Зашифрованные аудиопотоки',
@@ -2561,7 +2785,7 @@
         'priv.5.d': 'В настройках можно в любой момент скачать свои данные в виде JSON-файла (GDPR) или удалить аккаунт. При удалении исчезают профиль, история расшифровок, сообщения в поддержку и заявка на бету; записи о заказах могут сохраняться для бухгалтерского учёта.',
         'priv.6.t': 'Сервис-провайдеры',
         'priv.6.d': 'Для работы Veloce Voice мы используем хостинг и сервис отправки писем, а новые регистрации и сообщения в поддержку пересылаются в рабочий канал уведомлений нашей команды. Мы передаём только то, что нужно этим сервисам для работы.',
-        'priv.note': 'Это краткая сводка для бета-версии v0.1; полная политика будет опубликована до публичного релиза.',
+        'priv.note': 'Это краткая сводка того, как мы обращаемся с данными в бете v0.1. Полная версия — Политика конфиденциальности.',
         'priv.q': 'Вопросы о конфиденциальности?',
         'priv.link': 'Напишите нам',
         'contact.title': 'Контакты',
@@ -2628,6 +2852,7 @@
       if (window.veloceDemoRender) window.veloceDemoRender();
       if (window.veloceCheckoutRender) window.veloceCheckoutRender();
       if (window.veloceAuthRender) window.veloceAuthRender();
+      if (window.veloceLegalRender) window.veloceLegalRender();
     }
 
     function setLang(lang, animate) {
@@ -2875,6 +3100,66 @@
     const $ = (id) => document.getElementById(id);
     const t = (key) => translate(key, currentLang);
 
+    /* ---------- server wake-up indicator ---------- */
+    /* The API runs on free hosting and sleeps when idle: show a notice if a request takes long, and give up after API_TIMEOUT. */
+    const WAKE_DELAY = 2500, API_TIMEOUT = 75000;
+    let wakeShown = 0, legalReturn = null;
+    function apiFetch(url, opts) {
+      opts = Object.assign({}, opts);
+      const ctrl = new AbortController();
+      const kill = setTimeout(() => ctrl.abort(), API_TIMEOUT);
+      let shown = false;
+      const show = setTimeout(() => { shown = true; wakeShown++; $('wake').hidden = false; }, WAKE_DELAY);
+      const done = () => {
+        clearTimeout(kill); clearTimeout(show);
+        if (shown) { wakeShown = Math.max(0, wakeShown - 1); if (!wakeShown) $('wake').hidden = true; }
+      };
+      opts.signal = ctrl.signal;
+      return fetch(url, opts).then((r) => { done(); return r; }, (e) => { done(); throw e; });
+    }
+    // Warm-up: start waking the server as soon as the page opens (no data is sent, the response is ignored).
+    if (API_BASE) { try { fetch(API_BASE + '/api/health', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (_) {} }
+
+    /* ---------- privacy-friendly analytics (off until window.VELOCE_ANALYTICS is filled in) ---------- */
+    const ANALYTICS = Object.assign({ provider: '', id: '', src: '' }, window.VELOCE_ANALYTICS || {});
+    const ANALYTICS_NAMES = { goatcounter: 'GoatCounter', plausible: 'Plausible', umami: 'Umami' };
+    let analyticsOn = '';
+    function initAnalytics() {
+      const p = String(ANALYTICS.provider || '').toLowerCase(), id = String(ANALYTICS.id || ''), src = String(ANALYTICS.src || '');
+      if (!ANALYTICS_NAMES[p] || !/^[\w.\-]+$/.test(id) || (src && !/^https:\/\//i.test(src))) return;
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;   // respect DNT / GPC
+      const sc = document.createElement('script');
+      sc.async = true;
+      if (p === 'goatcounter') { sc.dataset.goatcounter = 'https://' + id + '.goatcounter.com/count'; sc.src = src || 'https://gc.zgo.at/count.js'; }
+      else if (p === 'plausible') { sc.defer = true; sc.dataset.domain = id; sc.src = src || 'https://plausible.io/js/script.js'; window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); }; }
+      else { sc.defer = true; sc.dataset.websiteId = id; sc.src = src || 'https://cloud.umami.is/script.js'; }
+      document.head.appendChild(sc);
+      analyticsOn = p;
+      document.documentElement.dataset.analytics = p;
+      document.querySelectorAll('[data-analytics-name]').forEach((el) => { el.textContent = ANALYTICS_NAMES[p]; });
+    }
+    /* Named events only. Never put an email, name, message or transcript into props. */
+    function track(name, props) {
+      if (!analyticsOn) return;
+      try {
+        if (analyticsOn === 'plausible') window.plausible(name, props ? { props: props } : undefined);
+        else if (analyticsOn === 'umami') { if (window.umami) window.umami.track(name, props); }
+        else if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+      } catch (_) {}
+    }
+    initAnalytics();
+
+    /* ---------- legal documents ---------- */
+    window.veloceLegalRender = function () {
+      const L = Object.assign({ operator: '', address: '', id: '', email: '' }, window.VELOCE_LEGAL || {});
+      const parts = [];
+      if (L.operator) { parts.push(L.operator); if (L.address) parts.push(L.address); if (L.id) parts.push(t('legal.op.id') + ' ' + L.id); }
+      else parts.push(t('legal.op.none'));
+      if (L.email) parts.push(t('legal.op.mail') + ' ' + L.email);
+      document.querySelectorAll('.legal-op').forEach((el) => { el.textContent = parts.join(' · '); });
+    };
+    window.veloceLegalRender();
+
     function focusables(panel) {
       return Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input, textarea'))
         .filter((el) => !el.closest('[hidden]'));
@@ -2930,6 +3215,12 @@
     function openModal(name, opts) {
       const panel = $('modal-' + name);
       if (!panel) return;
+      const keep = !!(opts && opts.keep);
+      if (name === 'policy' || name === 'terms') {       // remember where we came from so "Back" returns there
+        const cur = activePanel && modalRoot.classList.contains('open') ? activePanel.id.slice(6) : '';
+        if (cur && cur !== 'policy' && cur !== 'terms') legalReturn = cur; else if (!cur) legalReturn = null;
+      } else legalReturn = null;
+      document.querySelectorAll('.legal-back').forEach((b) => { b.hidden = !legalReturn; });
       clearTimeout(closeTimer);
       clearInterval(dlTimer);
       if (!modalRoot.classList.contains('open')) lastFocus = document.activeElement;
@@ -2940,11 +3231,15 @@
       modalRoot.classList.add('open');
       document.documentElement.style.overflow = 'hidden';
 
-      if (name === 'download') startDownload(opts && opts.platform);
-      if (name === 'contact') resetContact();
-      if (name === 'checkout') resetCheckout(opts);
-      if (name === 'auth') resetAuth(opts);
-      if (name === 'account') openAccount(opts);
+      if (!keep) {
+        if (name === 'download') startDownload(opts && opts.platform);
+        if (name === 'contact') resetContact();
+        if (name === 'checkout') resetCheckout(opts);
+        if (name === 'auth') resetAuth(opts);
+        if (name === 'account') openAccount(opts);
+        if (name === 'qr') track('qr_open');
+      }
+      const wrap = modalRoot.querySelector('.modal-wrap'); if (wrap) wrap.scrollTop = 0;
 
       void modalRoot.offsetWidth;          // let the browser paint the start state first
       modalRoot.classList.add('show');
@@ -2982,6 +3277,8 @@
 
     // Open / close handlers (footer links, close buttons, backdrop)
     document.addEventListener('click', (e) => {
+      const back = e.target.closest('[data-legal-back]');
+      if (back) { e.preventDefault(); if (legalReturn) openModal(legalReturn, { keep: true }); return; }
       const opener = e.target.closest('[data-open-modal]');
       if (opener) { e.preventDefault(); openModal(opener.dataset.openModal, { plan: opener.dataset.plan }); return; }
       if (e.target.closest('[data-close-modal]') || e.target.classList.contains('modal-wrap')) closeModal();
@@ -3011,7 +3308,7 @@
       try {
         const betaUrl = BETA_ENDPOINT || (API_BASE ? API_BASE + '/api/beta' : '');
         if (betaUrl) {
-          const res = await fetch(betaUrl, {
+          const res = await apiFetch(betaUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Lang': currentLang },
             body: JSON.stringify({ email, platform: currentPlatform })
@@ -3019,6 +3316,7 @@
           if (!res.ok) throw new Error('bad status');
         }
         showStage('dl-stage-', 'done', ['progress', 'beta', 'done']);
+        track('beta_signup', { platform: currentPlatform });
         $('dl-done-btn').focus();
       } catch (_) {
         showError(err, 'form.error');
@@ -3041,7 +3339,7 @@
       try {
         const contactUrl = CONTACT_ENDPOINT || (API_BASE ? API_BASE + '/api/contact' : '');
         if (contactUrl) {
-          const res = await fetch(contactUrl, {
+          const res = await apiFetch(contactUrl, {
             method: 'POST',
             headers: Object.assign({ 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Lang': currentLang }, authHeader()),
             body: JSON.stringify({ name, email, message: msg })
@@ -3049,6 +3347,7 @@
           if (!res.ok) throw new Error('bad status');
         }
         showStage('ct-stage-', 'done', ['form', 'done']);
+        track('contact_sent');
         $('ct-done-btn').focus();
       } catch (_) {
         showError(err, 'form.error');
@@ -3122,7 +3421,7 @@
         const q = quote(co.plan, co.cycle);
         const checkoutUrl = CHECKOUT_ENDPOINT || (API_BASE ? API_BASE + '/api/checkout' : '');
         if (checkoutUrl) {
-          const res = await fetch(checkoutUrl, {
+          const res = await apiFetch(checkoutUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Lang': currentLang },
             body: JSON.stringify({ email, plan: co.plan, cycle: co.cycle, due: q.due / 100 })
@@ -3133,6 +3432,7 @@
         co.done = { plan: co.plan, cycle: co.cycle, email };
         renderCheckout();
         showStage('co-stage-', 'done', ['form', 'done']);
+        track('preorder', { plan: co.plan, cycle: co.cycle });
         $('co-done-btn').focus();
       } catch (_) {
         showError(err, 'form.error');
@@ -3216,7 +3516,7 @@
       if (!API_BASE) throw new ApiError('config');
       let res;
       try {
-        res = await fetch(API_BASE + path, {
+        res = await apiFetch(API_BASE + path, {
           method: opts.method || 'GET',
           headers: Object.assign({ 'Accept': 'application/json', 'X-Lang': currentLang }, opts.body ? { 'Content-Type': 'application/json' } : {}, opts.token ? { 'Authorization': 'Bearer ' + opts.token } : {}),
           body: opts.body ? JSON.stringify(opts.body) : undefined
@@ -3387,6 +3687,7 @@
       $('au-submit').textContent = t('auth.submit.' + v);
       $('au-tabs').hidden = reset || verify;
       $('au-f-nick').hidden = v !== 'register';
+      $('au-legal').hidden = v !== 'register';
       $('au-f-code').hidden = !(v === 'reset2' || verify);
       $('au-f-pass').hidden = v === 'reset' || verify;      // in the verify step the password typed earlier is kept (hidden) and sent with the code
       $('au-email').readOnly = v === 'reset2' || verify;
@@ -3452,6 +3753,7 @@
           if (!tok) throw new ApiError('http', 500, '');
           saveToken(tok);
           await loadMe();
+          if (v === 'register' || v === 'verify') track('signup');
           if (v === 'register' || v === 'verify') { auth.user.theme = currentTheme(); authed('/api/me/profile', { method: 'PATCH', body: { theme: currentTheme() } }).catch(() => {}); }
           else if (auth.user.theme && auth.user.theme !== currentTheme()) setTheme(auth.user.theme, { animate: true });
           closeModal();
