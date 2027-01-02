@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050505" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Veloce Voice" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>Veloce Voice — Speak. It fills the document.</title>
   <meta name="description" content="Veloce Voice is a desktop app for Windows and macOS that listens to your voice in Czech, English or Russian and fills documents, forms and tables automatically." />
   <link rel="canonical" href="https://danyasky-marlo.github.io/voicedoc-ai/" />
@@ -73,8 +79,8 @@
       --line-hi: rgba(255,255,255,.2);
       --glass: rgba(255,255,255,.03);
       --glass-hi: rgba(255,255,255,.05);
-      --dim: #a3a3a3;
-      --mute: #737373;
+      --dim: #b3b3b3;
+      --mute: #9a9a9a;
     }
     html { background: var(--void); scroll-padding-top: 5rem; }
     body {
@@ -170,7 +176,7 @@
       background-repeat: no-repeat; }
 
     .ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px; border: 1px solid var(--line-hi); background: rgba(255,255,255,.04); }
-    .tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .68rem; color: var(--mute); padding: .2rem .5rem; border: 1px solid var(--line); border-radius: 5px; }
+    .tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .75rem; color: #d4d4d4; padding: .25rem .6rem; border: 1px solid var(--line-hi); border-radius: 6px; background: rgba(255,255,255,.03); }
     .chip { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; color: #d4d4d4; padding: .3rem .65rem; border: 1px solid var(--line-hi); border-radius: 5px; background: var(--glass); }
     .tick { width: 5px; height: 5px; background: #fff; flex: none; margin-top: .55rem; }
 
@@ -416,10 +422,20 @@
     .faq-link:hover { text-decoration-color: #fff; }
 
     /* ---------- System requirements ---------- */
-    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); font-size: .875rem; }
+    .spec-card { display: flex; flex-direction: column; }
+    .spec-card h3 { font-size: 1.25rem; }
+    .spec-card .ico { width: 46px; height: 46px; }
+    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--line); }
     .spec-row:first-child { border-top: 0; }
-    .spec-row dt { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; color: var(--mute); flex: none; }
-    .spec-row dd { text-align: right; color: #e5e5e5; }
+    .spec-row dt { font-size: .9375rem; color: #a8a8a8; flex: none; }
+    .spec-row dd { text-align: right; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.005em; color: #fff; }
+    .spec-row dd.mono { font-size: .9375rem; font-weight: 500; }
+    .spec-cta { margin-top: auto; width: 100%; }
+    .spec-card dl { margin-bottom: 1.75rem; }
+    /* slightly lighter secondary text across the site (readability) */
+    html .text-neutral-500 { color: #9c9c9c; }
+    html .text-neutral-600 { color: #848484; }
+    html .text-neutral-400 { color: #b3b3b3; }
 
     /* Smooth text swap when language changes */
     body.lang-swap [data-i18n], body.lang-swap [data-i18n-html] { opacity: 0; }
@@ -528,6 +544,42 @@
     @keyframes wakeIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
     @keyframes wakePulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
     @media (prefers-reduced-motion: reduce) { .wake, .wake-dot { animation: none !important; } }
+
+    /* ---- readability pass: larger small text ---- */
+    html .text-xs { font-size: .8125rem; line-height: 1.25rem; }
+    html .text-\[11px\] { font-size: .8125rem; }
+    html .text-\[10px\] { font-size: .75rem; }
+    .lbl { font-size: .8125rem; }
+    .pill { font-size: .78rem; }
+    .tag { font-size: .8125rem; }
+    .chip { font-size: .78rem; }
+    .kbd { font-size: .72rem; }
+    .term-title { font-size: .78rem; }
+    .demo-btn .n { font-size: .75rem; }
+    .demo-tag { font-size: .7rem; }
+    .cyc-note { font-size: .75rem; }
+    .cyc-price small { font-size: .72rem; }
+    .pill-sm { font-size: .68rem; }
+    .sum-note { font-size: .75rem; }
+    .faq-link { font-size: .8125rem; }
+    .navlink, .flink { font-size: .875rem; }
+    .lang-btn { font-size: .75rem; }
+    .fmsg { font-size: .8125rem; }
+    /* ---- trust strip under the download buttons ---- */
+    .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+    .trust li { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; color: #d4d4d4; }
+    .trust svg { flex: none; color: #fff; opacity: .9; }
+    .trust-links { margin-top: .9rem; font-size: .8125rem; color: #8a8a8a; }
+    .trust-links .faq-link { margin-top: 0; }
+    /* ---- history: search, bulk export, expandable text ---- */
+    .hist-text { cursor: pointer; }
+    .hist-text.open { display: block; -webkit-line-clamp: unset; white-space: pre-wrap; overflow-wrap: anywhere; }
+    /* ---- installable web app ---- */
+    @media (display-mode: standalone) { .pwa-hide-standalone { display: none !important; } }
+    .pwa-steps { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+    .pwa-steps li { padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; font-size: .875rem; line-height: 1.5; color: var(--dim); }
+    .pwa-steps li.here { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.05); color: #fff; }
+    .pwa-note { margin-top: 1rem; font-size: .8125rem; line-height: 1.6; color: var(--dim); }
   </style>
     <script>
   window.VELOCE_API_BASE = 'https://veloce-voice-api.onrender.com';
@@ -856,7 +908,7 @@
         <h2 class="h2 mt-5" data-i18n="req.title">Runs on the computer you already have.</h2>
       </div>
       <div class="glass mt-12 grid grid-cols-1 overflow-hidden md:grid-cols-3">
-          <div class="min-w-0 p-7 border-b border-white/10 md:border-b-0 md:border-r">
+          <div class="spec-card min-w-0 p-8 border-b border-white/10 md:border-b-0 md:border-r">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.25 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></span>
@@ -867,11 +919,12 @@
             <dl class="mt-6">
               <div class="spec-row"><dt data-i18n="req.k.sys">System</dt><dd>Windows 10/11</dd></div>
               <div class="spec-row"><dt data-i18n="req.k.arch">Architecture</dt><dd>64-bit</dd></div>
-              <div class="spec-row"><dt data-i18n="req.k.pkg">Installer</dt><dd class="mono text-[13px]">VeloceVoice-Setup.exe</dd></div>
+              <div class="spec-row"><dt data-i18n="req.k.pkg">Installer</dt><dd class="mono">VeloceVoice-Setup.exe</dd></div>
               <div class="spec-row"><dt data-i18n="req.k.size">Download size</dt><dd data-i18n="req.v.size">~85 MB</dd></div>
             </dl>
+            <a href="#download" data-download data-platform="win" class="btn btn-ghost spec-cta" data-i18n="dl.win">Download for Windows</a>
           </div>
-          <div class="min-w-0 p-7 border-b border-white/10 md:border-b-0 md:border-r">
+          <div class="spec-card min-w-0 p-8 border-b border-white/10 md:border-b-0 md:border-r">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span>
@@ -882,11 +935,12 @@
             <dl class="mt-6">
               <div class="spec-row"><dt data-i18n="req.k.sys">System</dt><dd>macOS 12+</dd></div>
               <div class="spec-row"><dt data-i18n="req.k.chip">Chip</dt><dd>Apple Silicon &amp; Intel</dd></div>
-              <div class="spec-row"><dt data-i18n="req.k.pkg">Installer</dt><dd class="mono text-[13px]">VeloceVoice.dmg</dd></div>
+              <div class="spec-row"><dt data-i18n="req.k.pkg">Installer</dt><dd class="mono">VeloceVoice.dmg</dd></div>
               <div class="spec-row"><dt data-i18n="req.k.size">Download size</dt><dd data-i18n="req.v.size">~85 MB</dd></div>
             </dl>
+            <a href="#download" data-download data-platform="mac" class="btn btn-ghost spec-cta" data-i18n="dl.mac">Download for macOS</a>
           </div>
-          <div class="min-w-0 p-7">
+          <div class="spec-card min-w-0 p-8">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
@@ -1072,6 +1126,13 @@
                 </a>
               </div>
               <p class="mono text-xs text-neutral-500" data-i18n="dl.meta">v0.1.0 · Windows 10/11 &amp; macOS · ~85 MB</p>
+              <button type="button" id="pwa-install" class="link-quiet pwa-hide-standalone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 8v5m0 0-2-2m2 2 2-2M8 21h8"/></svg><span data-i18n="pwa.btn">Install as web app</span></button>
+              <ul class="trust">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust.1">Audio is never stored</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span data-i18n="trust.2">Delete your account any time</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="trust.3">No ads, no selling your data</span></li>
+              </ul>
+              <p class="trust-links"><button type="button" class="faq-link" data-open-modal="policy" data-i18n="legal.see.policy">Privacy Policy</button> · <button type="button" class="faq-link" data-open-modal="terms" data-i18n="legal.see.terms">Terms of Use</button></p>
             </div>
           </div>
         </div>
@@ -1311,6 +1372,12 @@
               <h3 id="hist-title" class="mono text-xs text-neutral-500" data-i18n="hist.title">Recording history</h3>
               <button type="button" id="hist-refresh" class="icon-btn" style="width:30px;height:30px;border-radius:8px" aria-label="Refresh" data-i18n-aria="hist.refresh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
             </div>
+            <input id="hist-q" type="search" class="field mt-3" hidden autocomplete="off" placeholder="Search recordings" data-i18n-placeholder="hist.search" aria-label="Search recordings" data-i18n-aria="hist.search">
+            <div id="hist-bulk" class="mt-3 flex flex-wrap items-center gap-2" hidden>
+              <span id="hist-count" class="mono text-xs text-neutral-500 mr-auto"></span>
+              <button type="button" id="hist-all-txt" class="hbtn" data-i18n="hist.allTxt">All as TXT</button>
+              <button type="button" id="hist-all-docx" class="hbtn" data-i18n="hist.allDocx">All as DOCX</button>
+            </div>
             <div id="hist-list" class="mt-3 space-y-2.5" aria-live="polite"></div>
           </section>
         </div>
@@ -1477,7 +1544,7 @@
 <li><b>Server wake-up request.</b> The server runs on free hosting and sleeps when idle, so when you open the site your browser sends one request to our API to wake it up. It carries no personal data beyond what every web request carries (IP address, browser type).</li>
 </ul>
 <p data-if-analytics><b>Analytics.</b> We measure aggregate usage with <span data-analytics-name></span>, a cookieless tool. It records page views and a few named events (such as “beta signup”) without your email, name or any content, and it is skipped if your browser sends “Do Not Track” or “Global Privacy Control”. Legal basis: our legitimate interest in understanding and improving the Service.</p><h3>3. Your voice and transcripts</h3><p>Audio you dictate is sent over an encrypted connection (HTTPS) for transcription. It is processed in memory and is not written to disk or kept once the transcript is produced. The resulting text is saved to your history until you delete it or delete your account.</p>
-<p>In this beta the speech-recognition engine is still being connected. If we use a third-party recognition provider, we will name it in this policy before any audio is sent to it. Please don’t dictate information you would not want stored in your history.</p><h3>4. Cookies and local storage</h3><p>The site does not set cookies. It uses your browser’s local storage to remember your language, your theme and, if you sign in, your session token. These items are needed for the site to work as you expect, they stay on your device, and you can remove them by signing out or clearing site data.</p><h3>5. Who receives your data</h3><p>We do not sell personal data and do not use it for advertising. We use these service providers (processors) and only share what each needs:</p>
+<p>In this beta the speech-recognition engine is still being connected. If we use a third-party recognition provider, we will name it in this policy before any audio is sent to it. Please don’t dictate information you would not want stored in your history.</p><h3>4. Cookies and local storage</h3><p>The site does not set cookies. It uses your browser’s local storage to remember your language, your theme and, if you sign in, your session token. These items are needed for the site to work as you expect, they stay on your device, and you can remove them by signing out or clearing site data.</p><p>If you install the site as a web app, your browser also keeps a copy of the site’s own files (pages, styles, icons) in its cache so that it opens faster and works with a poor connection. No personal data is stored in that copy.</p><h3>5. Who receives your data</h3><p>We do not sell personal data and do not use it for advertising. We use these service providers (processors) and only share what each needs:</p>
 <ul>
 <li><b>Render</b>: hosts our API and PostgreSQL database.</li>
 <li><b>GitHub Pages (GitHub, Inc.)</b>: hosts the website and sees the IP address of visitors who load it.</li>
@@ -1505,7 +1572,7 @@
 <li><b>Požadavek na probuzení serveru.</b> Server běží na bezplatném hostingu a při nečinnosti usíná, proto vás po otevření webu prohlížeč odešle jeden požadavek na naše API, aby se server probudil. Neobsahuje žádné osobní údaje kromě těch, které nese každý webový požadavek (IP adresa, typ prohlížeče).</li>
 </ul>
 <p data-if-analytics><b>Analytika.</b> Souhrnné využití měříme nástrojem <span data-analytics-name></span> bez cookies. Zaznamenává zobrazení stránek a několik pojmenovaných událostí (např. „registrace do bety“) bez vašeho e-mailu, jména či jakéhokoli obsahu a vynechá se, pokud prohlížeč odesílá „Do Not Track“ nebo „Global Privacy Control“. Právní základ: náš oprávněný zájem rozumět Službě a zlepšovat ji.</p><h3>3. Váš hlas a přepisy</h3><p>Zvuk, který nadiktujete, se k přepisu odesílá šifrovaným spojením (HTTPS). Zpracovává se v paměti a po vytvoření přepisu se neukládá na disk ani nezachovává. Výsledný text se ukládá do vaší historie, dokud jej nesmažete nebo nesmažete účet.</p>
-<p>V této betě se modul pro rozpoznávání řeči teprve připojuje. Pokud použijeme externího poskytovatele rozpoznávání, uvedeme jej v těchto zásadách dříve, než mu bude jakýkoli zvuk odeslán. Nediktujte prosím informace, které nechcete mít uložené v historii.</p><h3>4. Cookies a místní úložiště</h3><p>Web nenastavuje cookies. V místním úložišti prohlížeče si pamatuje váš jazyk, motiv a po přihlášení token relace. Tyto položky jsou potřeba, aby web fungoval, jak očekáváte, zůstávají ve vašem zařízení a odstraníte je odhlášením nebo vymazáním dat webu.</p><h3>5. Kdo vaše údaje dostává</h3><p>Osobní údaje neprodáváme a nepoužíváme je k reklamě. Využíváme tyto poskytovatele (zpracovatele) a sdílíme jen to, co každý potřebuje:</p>
+<p>V této betě se modul pro rozpoznávání řeči teprve připojuje. Pokud použijeme externího poskytovatele rozpoznávání, uvedeme jej v těchto zásadách dříve, než mu bude jakýkoli zvuk odeslán. Nediktujte prosím informace, které nechcete mít uložené v historii.</p><h3>4. Cookies a místní úložiště</h3><p>Web nenastavuje cookies. V místním úložišti prohlížeče si pamatuje váš jazyk, motiv a po přihlášení token relace. Tyto položky jsou potřeba, aby web fungoval, jak očekáváte, zůstávají ve vašem zařízení a odstraníte je odhlášením nebo vymazáním dat webu.</p><p>Pokud web nainstalujete jako aplikaci, prohlížeč si do mezipaměti ukládá také kopii souborů samotného webu (stránky, styly, ikony), aby se otevíral rychleji a fungoval i při slabém připojení. V této kopii nejsou uloženy žádné osobní údaje.</p><h3>5. Kdo vaše údaje dostává</h3><p>Osobní údaje neprodáváme a nepoužíváme je k reklamě. Využíváme tyto poskytovatele (zpracovatele) a sdílíme jen to, co každý potřebuje:</p>
 <ul>
 <li><b>Render</b>: hostuje naše API a databázi PostgreSQL.</li>
 <li><b>GitHub Pages (GitHub, Inc.)</b>: hostuje web a vidí IP adresu návštěvníků, kteří jej načtou.</li>
@@ -1533,7 +1600,7 @@
 <li><b>Запрос на пробуждение сервера.</b> Сервер работает на бесплатном хостинге и засыпает без нагрузки, поэтому при открытии сайта браузер отправляет один запрос к нашему API, чтобы его разбудить. В нём нет персональных данных, кроме тех, что есть в любом веб-запросе (IP-адрес, тип браузера).</li>
 </ul>
 <p data-if-analytics><b>Аналитика.</b> Совокупное использование мы измеряем инструментом <span data-analytics-name></span> без cookies. Он фиксирует просмотры страниц и несколько именованных событий (например, «запись в бету») без вашего email, имени и какого-либо содержимого и отключается, если браузер отправляет «Do Not Track» или «Global Privacy Control». Правовое основание: наш законный интерес понимать и улучшать Сервис.</p><h3>3. Ваш голос и расшифровки</h3><p>Аудио, которое вы диктуете, передаётся на расшифровку по защищённому соединению (HTTPS). Оно обрабатывается в памяти и после получения текста не записывается на диск и не сохраняется. Полученный текст хранится в вашей истории, пока вы его не удалите или не удалите аккаунт.</p>
-<p>В этой бете движок распознавания речи ещё подключается. Если мы будем использовать стороннего провайдера распознавания, мы назовём его в этой политике до того, как ему будет передано какое-либо аудио. Пожалуйста, не диктуйте информацию, которую не хотите хранить в истории.</p><h3>4. Cookies и локальное хранилище</h3><p>Сайт не устанавливает cookies. В локальном хранилище браузера он запоминает язык, тему и, если вы вошли, токен сессии. Эти данные нужны, чтобы сайт работал так, как вы ожидаете; они остаются на вашем устройстве, и вы можете удалить их, выйдя из аккаунта или очистив данные сайта.</p><h3>5. Кто получает ваши данные</h3><p>Мы не продаём персональные данные и не используем их для рекламы. Мы пользуемся следующими поставщиками услуг (обработчиками) и передаём только то, что нужно каждому:</p>
+<p>В этой бете движок распознавания речи ещё подключается. Если мы будем использовать стороннего провайдера распознавания, мы назовём его в этой политике до того, как ему будет передано какое-либо аудио. Пожалуйста, не диктуйте информацию, которую не хотите хранить в истории.</p><h3>4. Cookies и локальное хранилище</h3><p>Сайт не устанавливает cookies. В локальном хранилище браузера он запоминает язык, тему и, если вы вошли, токен сессии. Эти данные нужны, чтобы сайт работал так, как вы ожидаете; они остаются на вашем устройстве, и вы можете удалить их, выйдя из аккаунта или очистив данные сайта.</p><p>Если вы установите сайт как приложение, браузер также хранит в кэше копию файлов самого сайта (страницы, стили, иконки), чтобы он открывался быстрее и работал при слабом соединении. Персональные данные в этой копии не сохраняются.</p><h3>5. Кто получает ваши данные</h3><p>Мы не продаём персональные данные и не используем их для рекламы. Мы пользуемся следующими поставщиками услуг (обработчиками) и передаём только то, что нужно каждому:</p>
 <ul>
 <li><b>Render</b>: хостинг нашего API и базы данных PostgreSQL.</li>
 <li><b>GitHub Pages (GitHub, Inc.)</b>: хостинг сайта; видит IP-адрес посетителей, которые его загружают.</li>
@@ -1586,6 +1653,25 @@
 </ul><h3>5. Тарифы, лимиты и предзаказы</h3><p>Тариф Free включает 60 минут расшифровки в календарный месяц. Тарифы Plus и Pro описаны как безлимитные при добросовестном использовании; мы можем ограничить использование, которое является злоупотреблением или вредит другим пользователям.</p>
 <p>На данном этапе «предзаказ» лишь фиксирует ваш интерес. Это не покупка, платёж не списывается, и он не обязывает ни вас, ни нас заключать платную подписку. Перед любым списанием мы свяжемся с вами. Цены указаны в долларах США; показанные цены и скидки ориентировочные и могут измениться до начала выставления счетов.</p><h3>6. Ваш контент</h3><p>Все права на то, что вы диктуете, и на ваши расшифровки остаются у вас. Вы даёте нам ограниченную лицензию обрабатывать и хранить их исключительно для предоставления вам Сервиса. Вы отвечаете за свой контент. Мы не используем его для рекламы.</p><h3>7. Точность расшифровки</h3><p>Распознавание речи несовершенно. Всегда проверяйте результат, прежде чем на него полагаться, особенно в юридических, медицинских, финансовых и других важных случаях.</p><h3>8. Наши права</h3><p>Сервис, программное обеспечение, а также название и бренд Veloce Voice принадлежат оператору или его лицензиарам. Мы предоставляем вам личную, неисключительную, отзывную лицензию на использование приложения и сайта по назначению.</p><h3>9. Изменения и доступность</h3><p>Мы можем изменять, приостанавливать или прекращать любую часть Сервиса. Мы не гарантируем бесперебойную и безошибочную работу.</p><h3>10. Прекращение использования</h3><p>Вы можете в любое время перестать пользоваться Сервисом и удалить аккаунт в Настройках; данные затем обрабатываются так, как описано в Политике конфиденциальности. Аккаунты, нарушающие эти Условия, мы можем приостановить или закрыть.</p><h3>11. Гарантии и ответственность</h3><p>В пределах, разрешённых законом, бета предоставляется «как есть», без гарантий, и мы не отвечаем за косвенные или сопутствующие убытки, упущенную выгоду и потерю данных. Наша совокупная ответственность ограничена суммой, которую вы заплатили нам за Сервис за предыдущие 12 месяцев (сейчас — ничего). Ничто в этих Условиях не исключает ответственность, которую нельзя исключить по закону, например за умысел, грубую неосторожность или вред здоровью, и не ограничивает ваши императивные права потребителя.</p><h3>12. Применимое право</h3><p>Эти Условия регулируются чешским правом. Если вы потребитель, за вами сохраняется императивная потребительская защита страны вашего проживания и право обращаться в её суды.</p><h3>13. Изменения Условий</h3><p>Мы можем обновлять эти Условия. Новая версия публикуется здесь с датой, а о существенных изменениях мы сообщим в приложении или по email. Если вы продолжаете пользоваться Сервисом после вступления изменений в силу, вы принимаете обновлённые Условия.</p><h3>14. Контакты</h3><p>Вопросы по этим Условиям: форма обратной связи или адрес из раздела 1.</p></div>
         <p class="mt-6 border-t border-white/10 pt-4 text-xs text-neutral-500"><button type="button" class="font-semibold text-white underline underline-offset-4 hover:text-neutral-300" data-open-modal="policy" data-i18n="legal.see.policy"></button></p>
+      </section>
+
+      <!-- Install -->
+      <section id="modal-install" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pwa-title" tabindex="-1">
+        <i class="cm" aria-hidden="true"></i>
+        <button type="button" class="modal-x" data-close-modal aria-label="Close" data-i18n-aria="modal.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2 id="pwa-title" class="text-2xl font-semibold tracking-tight" data-i18n="pwa.title">Install Veloce Voice as an app</h2>
+        <p class="mt-3 text-sm leading-relaxed text-neutral-400" data-i18n="pwa.lead">Install this site as an app.</p>
+        <ul class="pwa-steps" id="pwa-steps">
+          <li data-p="chromium" data-i18n="pwa.s.chromium">Chrome / Edge</li>
+          <li data-p="android" data-i18n="pwa.s.android">Android</li>
+          <li data-p="ios" data-i18n="pwa.s.ios">iPhone / iPad</li>
+          <li data-p="mac" data-i18n="pwa.s.mac">macOS Safari</li>
+        </ul>
+        <p class="pwa-note" data-i18n="pwa.note">Note</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button type="button" id="pwa-go" class="btn" hidden data-i18n="pwa.now">Install now</button>
+          <a href="#download" class="btn btn-ghost" data-download data-auto-platform data-i18n="pwa.full">Download the full desktop version</a>
+        </div>
       </section>
 
       <!-- Contact -->
@@ -1885,6 +1971,13 @@
         'toast.lang': 'Default language saved',
         'toast.text': 'Text copied',
         'toast.txt': 'TXT file downloaded',
+        'hist.search': 'Search recordings',
+        'hist.docx': 'Download DOCX',
+        'hist.allTxt': 'All as TXT',
+        'hist.allDocx': 'All as DOCX',
+        'hist.nomatch': 'No recordings match your search.',
+        'hist.count': 'Showing {a} of {b}',
+        'toast.docx': 'DOCX file downloaded',
         'toast.gdpr': 'Your data has been downloaded',
         'toast.copyfail': 'Copy failed',
         'acc.tabs': 'Account sections',
@@ -1954,6 +2047,20 @@
         'foot.contact': 'Contact',
         'foot.qr': 'QR code',
         'foot.terms': 'Terms',
+        'pwa.btn': 'Install as web app',
+        'pwa.title': 'Install Veloce Voice as an app',
+        'pwa.lead': 'Install this site as an app: it opens in its own window, starts from your desktop, Start menu or home screen, and its pages load quickly even on a poor connection.',
+        'pwa.s.chromium': 'Chrome / Edge on a computer: click the install icon in the address bar, or the “Install now” button below.',
+        'pwa.s.android': 'Android (Chrome): menu ⋮ → “Install app” or “Add to Home screen”.',
+        'pwa.s.ios': 'iPhone / iPad (Safari): Share button → “Add to Home Screen”.',
+        'pwa.s.mac': 'macOS Safari: File → “Add to Dock”.',
+        'pwa.note': 'The installed web app gives you your account, history and downloads. Dictating into any program on your computer needs the full desktop version, which you download separately.',
+        'pwa.now': 'Install now',
+        'pwa.full': 'Download the full desktop version',
+        'pwa.done': 'App installed',
+        'trust.1': 'Audio is never stored',
+        'trust.2': 'Delete your account any time',
+        'trust.3': 'No ads, no selling your data',
         'legal.back': '← Back',
         'legal.updated': 'Last updated: December 2026',
         'legal.policy.title': 'Privacy Policy',
@@ -2273,6 +2380,13 @@
         'toast.lang': 'Výchozí jazyk uložen',
         'toast.text': 'Text zkopírován',
         'toast.txt': 'Soubor TXT stažen',
+        'hist.search': 'Hledat v nahrávkách',
+        'hist.docx': 'Stáhnout DOCX',
+        'hist.allTxt': 'Vše jako TXT',
+        'hist.allDocx': 'Vše jako DOCX',
+        'hist.nomatch': 'Hledání neodpovídá žádná nahrávka.',
+        'hist.count': 'Zobrazeno {a} z {b}',
+        'toast.docx': 'Soubor DOCX stažen',
         'toast.gdpr': 'Vaše data byla stažena',
         'toast.copyfail': 'Kopírování se nezdařilo',
         'acc.tabs': 'Sekce účtu',
@@ -2342,6 +2456,20 @@
         'foot.contact': 'Kontakt',
         'foot.qr': 'QR kód',
         'foot.terms': 'Podmínky',
+        'pwa.btn': 'Nainstalovat jako webovou aplikaci',
+        'pwa.title': 'Nainstalovat Veloce Voice jako aplikaci',
+        'pwa.lead': 'Nainstalujte si tento web jako aplikaci: otevře se ve vlastním okně, spustíte ji z plochy, nabídky Start nebo domovské obrazovky a stránky se načítají rychle i při slabém připojení.',
+        'pwa.s.chromium': 'Chrome / Edge v počítači: klikněte na ikonu instalace v adresním řádku nebo na tlačítko „Nainstalovat“ níže.',
+        'pwa.s.android': 'Android (Chrome): menu ⋮ → „Nainstalovat aplikaci“ nebo „Přidat na plochu“.',
+        'pwa.s.ios': 'iPhone / iPad (Safari): tlačítko Sdílet → „Přidat na plochu“.',
+        'pwa.s.mac': 'Safari na macOS: Soubor → „Přidat do Docku“.',
+        'pwa.note': 'Nainstalovaná webová aplikace nabízí váš účet, historii a stahování. Diktování do libovolného programu v počítači vyžaduje plnou desktopovou verzi, kterou si stáhnete zvlášť.',
+        'pwa.now': 'Nainstalovat',
+        'pwa.full': 'Stáhnout plnou desktopovou verzi',
+        'pwa.done': 'Aplikace nainstalována',
+        'trust.1': 'Zvuk se neukládá',
+        'trust.2': 'Účet smažete kdykoli',
+        'trust.3': 'Žádné reklamy, žádný prodej dat',
         'legal.back': '← Zpět',
         'legal.updated': 'Naposledy aktualizováno: prosinec 2026',
         'legal.policy.title': 'Zásady ochrany soukromí',
@@ -2661,6 +2789,13 @@
         'toast.lang': 'Язык по умолчанию сохранён',
         'toast.text': 'Текст скопирован',
         'toast.txt': 'TXT-файл скачан',
+        'hist.search': 'Поиск по записям',
+        'hist.docx': 'Скачать DOCX',
+        'hist.allTxt': 'Все в TXT',
+        'hist.allDocx': 'Все в DOCX',
+        'hist.nomatch': 'По запросу ничего не найдено.',
+        'hist.count': 'Показано {a} из {b}',
+        'toast.docx': 'DOCX-файл скачан',
         'toast.gdpr': 'Ваши данные скачаны',
         'toast.copyfail': 'Не удалось скопировать',
         'acc.tabs': 'Разделы аккаунта',
@@ -2730,6 +2865,20 @@
         'foot.contact': 'Контакты',
         'foot.qr': 'QR-код',
         'foot.terms': 'Условия',
+        'pwa.btn': 'Установить как веб-приложение',
+        'pwa.title': 'Установить Veloce Voice как приложение',
+        'pwa.lead': 'Установите этот сайт как приложение: он откроется в отдельном окне, запускается с рабочего стола, из меню «Пуск» или с домашнего экрана, а страницы быстро загружаются даже при слабом соединении.',
+        'pwa.s.chromium': 'Chrome / Edge на компьютере: нажмите значок установки в адресной строке или кнопку «Установить» ниже.',
+        'pwa.s.android': 'Android (Chrome): меню ⋮ → «Установить приложение» или «Добавить на главный экран».',
+        'pwa.s.ios': 'iPhone / iPad (Safari): кнопка «Поделиться» → «На экран “Домой”».',
+        'pwa.s.mac': 'Safari на macOS: Файл → «Добавить в Dock».',
+        'pwa.note': 'Установленное веб-приложение даёт доступ к аккаунту, истории и загрузкам. Для диктовки в любую программу на компьютере нужна полная десктопная версия — её скачивают отдельно.',
+        'pwa.now': 'Установить',
+        'pwa.full': 'Скачать полную версию для компьютера',
+        'pwa.done': 'Приложение установлено',
+        'trust.1': 'Аудио не сохраняется',
+        'trust.2': 'Аккаунт можно удалить в любой момент',
+        'trust.3': 'Без рекламы и продажи данных',
         'legal.back': '← Назад',
         'legal.updated': 'Обновлено: декабрь 2026',
         'legal.policy.title': 'Политика конфиденциальности',
@@ -3149,6 +3298,37 @@
     }
     initAnalytics();
 
+    /* ---------- installable web app (PWA) ---------- */
+    let deferredInstall = null;
+    const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; const g = document.getElementById('pwa-go'); if (g) g.hidden = false; });
+    window.addEventListener('appinstalled', () => {
+      deferredInstall = null; track('pwa_installed');
+      const b = document.getElementById('pwa-install'); if (b) b.hidden = true;
+      if (modalRoot.classList.contains('open')) closeModal();
+      toast(t('pwa.done'));
+    });
+    async function runInstall() {
+      if (!deferredInstall) return false;
+      const ev = deferredInstall; deferredInstall = null;
+      try { await ev.prompt(); const c = await ev.userChoice; track('pwa_prompt', { outcome: c && c.outcome }); } catch (_) {}
+      const g = document.getElementById('pwa-go'); if (g) g.hidden = true;
+      return true;
+    }
+    function markInstallPlatform() {
+      const ua = navigator.userAgent || '';
+      const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const android = /Android/i.test(ua);
+      const mac = /Macintosh/.test(ua) && !ios && /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+      const here = ios ? 'ios' : android ? 'android' : mac ? 'mac' : 'chromium';
+      const list = document.getElementById('pwa-steps'); if (!list) return;
+      [...list.children].forEach((li) => li.classList.toggle('here', li.dataset.p === here));
+      const first = list.querySelector('.here'); if (first) list.prepend(first);
+    }
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    }
+
     /* ---------- legal documents ---------- */
     window.veloceLegalRender = function () {
       const L = Object.assign({ operator: '', address: '', id: '', email: '' }, window.VELOCE_LEGAL || {});
@@ -3159,6 +3339,7 @@
       document.querySelectorAll('.legal-op').forEach((el) => { el.textContent = parts.join(' · '); });
     };
     window.veloceLegalRender();
+    if (isStandalone()) { const ib = document.getElementById('pwa-install'); if (ib) ib.hidden = true; }
 
     function focusables(panel) {
       return Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input, textarea'))
@@ -3277,6 +3458,8 @@
 
     // Open / close handlers (footer links, close buttons, backdrop)
     document.addEventListener('click', (e) => {
+      if (e.target.closest('#pwa-install')) { e.preventDefault(); track('pwa_open'); runInstall().then((used) => { if (!used) { markInstallPlatform(); openModal('install'); } }); return; }
+      if (e.target.closest('#pwa-go')) { e.preventDefault(); runInstall(); return; }
       const back = e.target.closest('[data-legal-back]');
       if (back) { e.preventDefault(); if (legalReturn) openModal(legalReturn, { keep: true }); return; }
       const opener = e.target.closest('[data-open-modal]');
@@ -3903,6 +4086,57 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
+    /* ---------- minimal DOCX writer (no libraries) ---------- */
+    const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    const CRC_T = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+    function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    function zipStore(files, mime) {
+      const enc = new TextEncoder(), now = new Date();
+      const dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+      const dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+      const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+      const chunks = [], central = []; let offset = 0;
+      files.forEach((f) => {
+        const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+        const local = Uint8Array.from([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(dt), ...u16(dd), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0)]);
+        chunks.push(local, name, data); central.push({ name, crc, size: data.length, offset });
+        offset += local.length + name.length + data.length;
+      });
+      const cdStart = offset;
+      central.forEach((c) => {
+        const h = Uint8Array.from([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(dt), ...u16(dd), ...u32(c.crc), ...u32(c.size), ...u32(c.size), ...u16(c.name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(c.offset)]);
+        chunks.push(h, c.name); offset += h.length + c.name.length;
+      });
+      chunks.push(Uint8Array.from([0x50, 0x4B, 5, 6, ...u16(0), ...u16(0), ...u16(central.length), ...u16(central.length), ...u32(offset - cdStart), ...u32(cdStart), ...u16(0)]));
+      return new Blob(chunks, { type: mime });
+    }
+    const xmlEsc = (v) => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function makeDocx(docs) {
+      const run = (txt, rpr) => '<w:r>' + (rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + xmlEsc(txt) + '</w:t></w:r>';
+      const para = (inner, ppr) => '<w:p>' + (ppr ? '<w:pPr>' + ppr + '</w:pPr>' : '') + inner + '</w:p>';
+      let body = '';
+      docs.forEach((d, i) => {
+        if (i) body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+        body += para(run(d.title), '<w:pStyle w:val="Heading1"/>');
+        if (d.meta) body += para(run(d.meta, '<w:i/><w:color w:val="666666"/><w:sz w:val="20"/>'));
+        String(d.text).replace(/\r\n?/g, '\n').split('\n').forEach((line) => { body += para(line ? run(line) : ''); });
+      });
+      const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+      const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+      return zipStore([
+        { name: '[Content_Types].xml', data: X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+        { name: '_rels/.rels', data: X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="word/document.xml"/></Relationships>' },
+        { name: 'word/_rels/document.xml.rels', data: X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/styles" Target="styles.xml"/></Relationships>' },
+        { name: 'word/styles.xml', data: X + '<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style></w:styles>' },
+        { name: 'word/document.xml', data: X + '<w:document ' + W + '><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>' }
+      ], DOCX_MIME);
+    }
+    function downloadBytes(name, blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
     /* ---------- recording history ---------- */
     // GET /api/me/transcriptions is not part of backend v2.2 yet; until it exists the list shows an explanatory empty state.
     const HISTORY_PATH = '/api/me/transcriptions';
@@ -3917,7 +4151,7 @@
         dur = num(dur);
         return { id: r.id !== undefined ? r.id : i, title: String(r.title || r.name || r.filename || r.file_name || '').trim(), date: r.created_at || r.date || r.created || null,
                  duration: dur, lang: String(r.language || r.lang || '').toLowerCase(), status: st(r, text), text };
-      }).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)).slice(0, 20);
+      }).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)).slice(0, 200);
     }
     const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s2 = sec % 60; return m + ':' + String(s2).padStart(2, '0'); };
     function fmtDateTime(x) {
@@ -3925,19 +4159,31 @@
       try { return d.toLocaleString({ cs: 'cs-CZ', ru: 'ru-RU' }[currentLang] || 'en-GB', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (_) { return d.toISOString(); }
     }
     const fileSlug = (s2) => (String(s2).normalize('NFKD').replace(/[^\w\s.-]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60)) || 'recording';
+    let histQuery = '';
+    const histNorm = (v) => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const histMeta = (r) => [fmtDateTime(r.date), r.duration !== null ? fmtDur(r.duration) : ''].filter(Boolean).join(' · ');
+    const histTitle = (r, all) => r.title || fill(t('hist.untitled'), { n: all.length - all.indexOf(r) });
     function renderHistory(state) {
       if (state) histState = state;
       const box = $('hist-list'); if (!box) return;
       box.textContent = '';
+      $('hist-q').hidden = true; $('hist-bulk').hidden = true;
+      if (histState === 'loading') { $('hist-q').value = ''; histQuery = ''; }
       const note = (key) => { const p = document.createElement('p'); p.className = 'hist-note'; p.textContent = t(key); box.appendChild(p); };
       if (histState === 'loading') { box.setAttribute('aria-busy', 'true'); box.setAttribute('aria-label', t('hist.loading')); for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'hist-skel'; box.appendChild(d); } return; }
       box.removeAttribute('aria-busy'); box.removeAttribute('aria-label');
       if (histState === 'unavailable' || histState === 'error') return note('hist.' + histState);
-      const items = auth.history || [];
-      if (!items.length) return note('hist.empty');
+      const all = auth.history || [];
+      const nq = histNorm(histQuery.trim());
+      const items = nq ? all.filter((r) => histNorm((r.title || '') + ' ' + r.text).includes(nq)) : all;
+      $('hist-q').hidden = !all.length; $('hist-bulk').hidden = !all.length;
+      $('hist-count').textContent = fill(t('hist.count'), { a: items.length, b: all.length });
+      $('hist-all-txt').disabled = $('hist-all-docx').disabled = !items.some((r) => r.text);
+      if (!all.length) return note('hist.empty');
+      if (!items.length) return note('hist.nomatch');
       const ul = document.createElement('ul'); ul.className = 'space-y-2.5'; ul.style.listStyle = 'none'; ul.style.padding = '0'; ul.style.margin = '0';
       items.forEach((r, i) => {
-        const title = r.title || fill(t('hist.untitled'), { n: items.length - i });
+        const title = histTitle(r, all);
         const li = document.createElement('li'); li.className = 'hist-item'; li.style.setProperty('--i', String(Math.min(i, 8)));
         const top = document.createElement('div'); top.className = 'flex items-start justify-between gap-3';
         const h = document.createElement('p'); h.className = 'min-w-0 truncate text-sm font-medium text-white'; h.textContent = title; h.title = title;
@@ -3948,7 +4194,7 @@
         const meta = document.createElement('p'); meta.className = 'mono mt-1 text-xs text-neutral-500';
         meta.textContent = [fmtDateTime(r.date), r.duration !== null ? fmtDur(r.duration) : ''].filter(Boolean).join(' · ');
         li.append(top, meta);
-        if (r.text) { const tx = document.createElement('p'); tx.className = 'hist-text'; tx.textContent = r.text; li.appendChild(tx); }
+        if (r.text) { const tx = document.createElement('p'); tx.className = 'hist-text'; tx.textContent = r.text; tx.addEventListener('click', () => tx.classList.toggle('open')); li.appendChild(tx); }
         const act = document.createElement('div'); act.className = 'hist-actions';
         const mkBtn = (key, path, fn) => {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'hbtn'; b.disabled = !r.text; if (!r.text) b.title = t('hist.notext');
@@ -3957,7 +4203,8 @@
         };
         act.append(
           mkBtn('hist.copy', '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', async () => { (await copyText(r.text)) ? toast(t('toast.text')) : toast(t('toast.copyfail'), 'error'); }),
-          mkBtn('hist.txt', '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', () => { downloadBlob(fileSlug(title) + '.txt', r.text + '\n', 'text/plain'); toast(t('toast.txt')); })
+          mkBtn('hist.txt', '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', () => { downloadBlob(fileSlug(title) + '.txt', r.text + '\n', 'text/plain'); toast(t('toast.txt')); }),
+          mkBtn('hist.docx', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>', () => { downloadBytes(fileSlug(title) + '.docx', makeDocx([{ title, meta: histMeta(r), text: r.text }])); toast(t('toast.docx')); })
         );
         li.appendChild(act); ul.appendChild(li);
       });
@@ -3974,6 +4221,17 @@
       finally { if (seq === histSeq) { btn.classList.remove('spin'); btn.disabled = false; } }
     }
     $('hist-refresh').addEventListener('click', loadHistory);
+    $('hist-q').addEventListener('input', () => { histQuery = $('hist-q').value; renderHistory(); });
+    const histVisible = () => { const all = auth.history || [], nq = histNorm(histQuery.trim()); return (nq ? all.filter((r) => histNorm((r.title || '') + ' ' + r.text).includes(nq)) : all).filter((r) => r.text); };
+    const histStamp = () => new Date().toISOString().slice(0, 10);
+    $('hist-all-txt').addEventListener('click', () => {
+      const all = auth.history || [], out = histVisible().map((r) => '=== ' + histTitle(r, all) + ' (' + histMeta(r) + ') ===\n' + r.text).join('\n\n');
+      downloadBlob('veloce-voice-history-' + histStamp() + '.txt', out + '\n', 'text/plain'); toast(t('toast.txt'));
+    });
+    $('hist-all-docx').addEventListener('click', () => {
+      const all = auth.history || [];
+      downloadBytes('veloce-voice-history-' + histStamp() + '.docx', makeDocx(histVisible().map((r) => ({ title: histTitle(r, all), meta: histMeta(r), text: r.text })))); toast(t('toast.docx'));
+    });
 
     /* ---------- default recognition language ---------- */
     const ASR_KEY = 'veloce-voice-asr-lang';
